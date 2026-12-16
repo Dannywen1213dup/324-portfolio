@@ -2139,7 +2139,7 @@ curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8083/</code></pre>
       </section>
       <section class="writeup-block">
         <h3 id="data-layer-heading">The data layer, one component at a time</h3>
-        <p>“Data layer” is too coarse to review. MySQL, Redis, Elasticsearch, and the image folder are four different components, and the application talks to each one differently. Every one is a point where the application can read the wrong thing, write the wrong thing, or lose its connection. I list them even where I found no direct vulnerability, because they are still contact points and still places to make mistakes.</p>
+        <p> MySQL, Redis, Elasticsearch, and the image folder are four different components, and the application talks to each one differently. Every one is a point where the application can read the wrong thing, write the wrong thing, or lose its connection. I list them even where I found no direct vulnerability, because they are still contact points and still places to make mistakes.</p>
         <div class="table-scroll" role="region" aria-labelledby="data-layer-heading" tabindex="0">
           <table>
             <thead><tr><th scope="col">Component</th><th scope="col">How the application touches it</th><th scope="col">If it is wrong or compromised</th><th scope="col">Already in place</th><th scope="col">Open gap</th></tr></thead>
