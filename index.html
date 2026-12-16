@@ -308,30 +308,6 @@
     .writeup th { color: var(--text); font-weight: 650; }
     .writeup thead { background: var(--sidebar); }
     .writeup tbody th { width: 20%; }
-    .boundary-map {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.75rem;
-      list-style: none;
-      margin: .85rem 0 0;
-      padding: 0;
-    }
-    .boundary-map li {
-      position: relative;
-      padding: .75rem;
-      background: var(--sidebar);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-    }
-    .boundary-map li + li::before {
-      content: "→" / "";
-      position: absolute;
-      top: 50%;
-      inset-inline-start: -1.4rem;
-      transform: translateY(-50%);
-      color: var(--accent);
-    }
-    .boundary-map small { display: block; margin-top: .2rem; font-size: .875rem; }
     .prototype-gallery { display: grid; gap: 1.5rem; margin-top: 1.25rem; }
     .prototype-gallery figure { margin: 0; padding-top: 1rem; border-top: 1px solid var(--line); }
     .prototype-gallery figure img { display: block; width: 100%; height: auto; border-radius: 6px; }
@@ -371,6 +347,11 @@
       border-radius: 8px;
     }
     .architecture-viewport svg { display: block; width: 100%; min-width: 45rem; height: auto; }
+    .security-diagram svg { min-width: 52rem; }
+    .architecture-dialog .security-diagram svg { min-width: 64rem; }
+    .architecture-figure figcaption { margin: .55rem 0 1rem; color: var(--muted); font-size: .875rem; }
+    .security-diagram .c-cloud { fill: var(--selected); stroke: var(--accent); }
+    .security-diagram .c-external { fill: var(--surface); stroke: var(--diagram-database-line); }
     .architecture-viewport .c-grid { fill: none; stroke: var(--line); }
     .architecture-viewport .c-mask { fill: var(--sidebar); }
     .architecture-viewport .c-frontend { fill: var(--selected); stroke: var(--accent); }
@@ -437,8 +418,6 @@
       h1 { margin-bottom: 1rem; }
     }
     @media (max-width: 31rem) {
-      .boundary-map { grid-template-columns: 1fr; gap: 1.35rem; }
-      .boundary-map li + li::before { content: "↓" / ""; top: -1.4rem; inset-inline-start: 50%; transform: translateX(-50%); }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; }
@@ -489,7 +468,7 @@
 
   <template id="core-medium-scale-abstraction-overview">
     <div class="writeup">
-      <p>I introduced <code>PostOfferSource</code> to give Green Skill’s matching module a single way to read posts from the post module. The interface exposes <code>PostOfferSnapshot</code> records and visible post IDs. Its adapter and repository handle JPA queries, loading authors and tags, converting entities into snapshots, and checking which posts are still visible.</p>
+      <p>I introduced <code>PostOfferSource</code> to give Grinnskills’s matching module a single way to read posts from the post module. The interface exposes <code>PostOfferSnapshot</code> records and visible post IDs. Its adapter and repository handle JPA queries, loading authors and tags, converting entities into snapshots, and checking which posts are still visible.</p>
 
       <section class="writeup-block">
         <h3>Three operations across one module boundary</h3>
@@ -584,12 +563,12 @@
 
   <template id="core-medium-scale-architecture-overview">
     <div class="writeup">
-      <p>I implemented the Elasticsearch integration for search and matching. Green Skill uses a <strong>client–server architecture</strong>. The React browser client calls a Spring Boot HTTP API, and the backend organizes features into packages such as <code>post</code> and <code>match</code>, with controllers, services, and repositories handling requests, orchestration, and data access.</p>
+      <p>I implemented the Elasticsearch integration for search and matching. Grinnskills uses a <strong>client–server architecture</strong>. The React browser client calls a Spring Boot HTTP API, and the backend organizes features into packages such as <code>post</code> and <code>match</code>, with controllers, services, and repositories handling requests, orchestration, and data access.</p>
 
       <figure class="architecture-figure" aria-labelledby="architecture-figure-title">
         <div class="diagram-heading">
           <h3 id="architecture-figure-title">Search and index synchronization</h3>
-          <button class="diagram-action" id="expand-architecture" type="button" aria-haspopup="dialog">Expand diagram</button>
+          <button class="diagram-action" data-expand-diagram type="button" aria-haspopup="dialog">Expand diagram</button>
         </div>
         <div class="architecture-viewport" role="region" aria-label="Architecture diagram" tabindex="0">
           <svg viewBox="0 0 1110 520" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-preset="classic" data-quality-profile="showcase">
@@ -841,7 +820,7 @@ return new SearchResponse(normalized, postFeedService.getPostsInOrder(ids));</co
 
   <template id="core-needfinding-overview">
     <div class="writeup">
-      <p>Green Skill is a platform for Grinnell students to exchange skills and services without money. I wanted to understand how students already ask for help, what they would consider exchanging, and what might keep them from participating.</p>
+      <p>Grinnskills is a platform for Grinnell students to exchange skills and services without money. I wanted to understand how students already ask for help, what they would consider exchanging, and what might keep them from participating.</p>
       <p class="research-question">How do students go from needing help to making a plan, and what does the person offering help need to know before saying yes?</p>
 
       <section class="writeup-block">
@@ -983,7 +962,7 @@ return new SearchResponse(normalized, postFeedService.getPostsInOrder(ids));</co
 
   <template id="core-ideation-overview">
     <div class="writeup">
-      <p>Green Skill helps Grinnell students arrange non-monetary exchanges of skills and services. Needfinding gave us three perspectives on the same task: asking for help, finding someone with a shared interest, and offering help on terms that fit an existing plan.</p>
+      <p>Grinnskills helps Grinnell students arrange non-monetary exchanges of skills and services. Needfinding gave us three perspectives on the same task: asking for help, finding someone with a shared interest, and offering help on terms that fit an existing plan.</p>
       <p class="research-question">How can students find the right person, start a conversation with a clear reason to reach out, and agree on a plan?</p>
 
       <section class="writeup-block">
@@ -1220,72 +1199,18 @@ return new SearchResponse(normalized, postFeedService.getPostsInOrder(ids));</co
     </div>
   </template>
 
-  <template id="core-evaluation-overview">
+  <template id="core-evaluation-phase-1">
     <div class="writeup">
-      <p>I designed and conducted a usability study of the Green Skill website with three participants. Each participant worked through the same four tasks on the site, from finding a post and sending an invitation to checking the conversation and rating a completed exchange.</p>
-      <p class="research-question">Can students tell which posts fit, who needs to respond next, and when a rating has been saved?</p>
+      <p>I designed and conducted a usability study of Grinnskills with three participants. I wanted to see how students found a suitable post, sent an invitation, interpreted an exchange’s status, and saved and edited a rating.</p>
 
       <section class="writeup-block">
-        <h3>What the study covered</h3>
-        <div class="summary-grid">
-          <div><strong>Study design</strong><p>Lucy, Jimmy, and Tony worked through scenarios suited to their needs, using the same follow-up prompts, completion criteria, and 1–5 difficulty scale.</p></div>
-          <div><strong>Study results</strong><p>Sending an invitation had the highest mean difficulty at 3.33 out of 5. Lucy and Jimmy both described difficulty with linking a post.</p></div>
-          <div><strong>Development priorities</strong><p>Clarify the invitation and rescheduling steps first, then retest description search, listing previews, and rating feedback.</p></div>
-        </div>
-      </section>
-    </div>
-  </template>
-
-  <template id="core-evaluation-study">
-    <div class="writeup">
-      <h3>Session setup</h3>
-      <div class="summary-grid">
-        <div><strong>Same starting point</strong><p>Each participant started with an account that had no posts of their own, an exchange with an unread message, and a separate completed exchange. The prepared exchanges let participants complete later tasks independently. The protocol called for recording the website version.</p></div>
-        <div><strong>Think-aloud tasks</strong><p>Participants had 5–10 minutes to explore, then thought aloud as they worked through the tasks. I gave them the goals. When someone got stuck, I asked “What would you try next?” before offering a hint, and logged the hints I gave.</p></div>
-      </div>
-
-      <section class="writeup-block">
-        <h3 id="evaluation-tasks-heading">Four tasks across three scenarios</h3>
-        <div class="table-scroll" role="region" aria-labelledby="evaluation-tasks-heading" tabindex="0">
-          <table>
-            <thead>
-              <tr><th scope="col">Shared task</th><th scope="col">Lucy · Ride to Walmart</th><th scope="col">Jimmy · Gaming partner</th><th scope="col">Tony · Offer a ride</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Find a suitable post</th><td>Find a Saturday ride from campus to Walmart that returns before 4 p.m.</td><td>Find someone on the same platform who can play a casual match Friday evening.</td><td>Find a Saturday ride request with an on-campus pickup, a destination on his route, and a 4 p.m. return.</td></tr>
-              <tr><th scope="row">Send an invitation</th><td>Ask to join the ride and suggest a public meeting point on campus.</td><td>Share his gaming platform and propose a first match.</td><td>Send an invitation from the ride request, giving the meeting point and fixed return time.</td></tr>
-              <tr><th scope="row">Find the reply and explain the status</th><td>Read the driver’s reply and explain whether the proposed 2 p.m. departure is confirmed.</td><td>Find the latest reply and explain whether he needs to confirm a proposed 8 p.m. start.</td><td>Find the rider’s reply, identify the new meeting time, and say who needs to confirm it.</td></tr>
-              <tr><th scope="row">Save and edit a rating</th><td>Rate a previous ride four stars, then change it to five.</td><td>Rate a completed gaming lesson four stars, then change it to five.</td><td>Rate a completed ride exchange four stars, then change it to five.</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <h3>Study design</h3>
+        <p>Lucy looked for a ride to Walmart, Jimmy looked for a gaming partner, and Tony offered a ride. Each participant started with an account without posts, an exchange with an unread message, and a separate completed exchange. After 5–10 minutes of exploration, they thought aloud through the same four tasks. I logged key actions and hints, recorded whether each task was completed independently or with help, and asked participants to rate its difficulty.</p>
       </section>
 
       <section class="writeup-block">
-        <h3>Interview questions and observations</h3>
-        <p>I asked the same questions in the same order and followed up on each participant’s actions.</p>
-        <div class="qa-list">
-          <details><summary>How did you find this post? What told you it fit?</summary><p>I tracked search terms, filters, how many detail pages the participant opened, and which conditions they checked.</p></details>
-          <details><summary>What did you expect when you clicked Send? How could you tell it went through?</summary><p>I checked whether the participant understood which post to link, noticed the send result, and needed a hint.</p></details>
-          <details><summary>What did the latest reply say? Is the plan confirmed, and who acts next?</summary><p>I tracked whether the participant found the conversation, understood the new message and current status, and had to refresh.</p></details>
-          <details><summary>Did selecting the stars save your rating? Where would you go to change it?</summary><p>I checked whether the participant distinguished selecting stars, saving the rating, and editing a saved rating.</p></details>
-          <details><summary>Which step was hardest? If you could change one thing, what would it be?</summary><p>I noted which obstacle the participant considered most important and where it occurred.</p></details>
-        </div>
-      </section>
-
-      <section class="writeup-block">
-        <h3>Completion criteria</h3>
-        <p>I logged the key actions and marked each task as <strong>completed independently</strong>, <strong>completed after a hint</strong>, or <strong>incomplete</strong>. Participants rated each task from 1 (easiest) to 5 (hardest).</p>
-        <p>The four completion criteria were finding a post that met the stated conditions, sending the invitation, correctly explaining the reply and next action, and saving and then editing the rating.</p>
-      </section>
-    </div>
-  </template>
-
-  <template id="core-evaluation-results">
-    <div class="writeup">
-      <section>
-        <h3 id="evaluation-scores-heading">Task difficulty ratings</h3>
-        <p>Each participant rated the four tasks from 1 (easiest) to 5 (hardest).</p>
+        <h3 id="evaluation-scores-heading">Study results</h3>
+        <p>Participants rated each task from 1 (easiest) to 5 (hardest).</p>
         <div class="table-scroll" role="region" aria-labelledby="evaluation-scores-heading" tabindex="0">
           <table>
             <thead>
@@ -1299,35 +1224,75 @@ return new SearchResponse(normalized, postFeedService.getPostsInOrder(ids));</co
             <tfoot><tr><th scope="row">Mean</th><td>2.33</td><td><strong>3.33</strong></td><td>2.67</td><td>2.00</td></tr></tfoot>
           </table>
         </div>
-        <p><strong>Sending an invitation had the highest mean difficulty at 3.33 out of 5.</strong> Lucy discovered the linked-post requirement while trying to send her invitation, and Jimmy took extra time to decide which post to link.</p>
+        <p><strong>Sending an invitation was the hardest task on average (3.33 out of 5).</strong> Lucy only discovered that she needed a request post when she tried to send an invitation. Jimmy opened several listings to check gaming platform and play style, then had to work out which post to link. Tony saw a proposed time in the conversation and was unsure whether it was confirmed.</p>
       </section>
 
       <section class="writeup-block">
-        <h3>What participants reported</h3>
-        <div class="summary-grid">
-          <div><strong>Lucy · Linking a post</strong><p>“I searched for Walmart and checked the return time in the details. I only realized when I tried to send the invitation that I had to create a request post first.”</p></div>
-          <div><strong>Jimmy · Comparing listings</strong><p>“I opened several listings to check the platform and play style. Then it took me a moment to work out which post to link to my invitation.”</p></div>
-          <div><strong>Tony · Reading a new time</strong><p>“I found the conversation and saw 2 p.m. I couldn’t tell whether that time was set or whether I still needed to confirm.”</p></div>
-        </div>
-        <p>Rating was the lowest-scored task at 2.00 out of 5. A follow-up should check whether the interface makes the save action and the edit option clear.</p>
+        <h3>Follow-up and contributions</h3>
+        <ul class="questions">
+          <li><strong>Invitations.</strong> Retest the linked-post requirement with a fresh account and compare it with creating the necessary request within the invitation flow. Cici implemented the existing requirement.</li>
+          <li><strong>Search.</strong> Check description matching and whether previews expose the conditions students need to compare listings. I added description matching to Have search.</li>
+          <li><strong>Messages.</strong> Retest the confirmation state after rescheduling and check that the conversation and sidebar stay in sync. Cici fixed chat polling and added the sidebar preview.</li>
+          <li><strong>Ratings.</strong> Check whether students can tell when a rating saves and find the edit control. I implemented two-way ratings and editing after submission.</li>
+        </ul>
       </section>
     </div>
   </template>
 
-  <template id="core-evaluation-follow-up">
+  <template id="core-evaluation-phase-2">
     <div class="writeup">
-      <p>I would first retest the two steps that can prevent an exchange from happening: sending the invitation and recognizing who needs to confirm a changed plan. I would then verify search and preview behavior and check whether the rating interface makes saving and editing clear.</p>
+      <p>On December 6, 2026, Tony evaluated Danny’s area of Grinnskills against ten usability heuristics. The review followed the flows for finding and comparing posts, creating a post, sending an offer, and using the site’s help. The findings and proposed changes below come from Tony’s evaluation notes.</p>
 
       <section class="writeup-block">
-        <h3 id="evaluation-next-heading">Retest priorities and project contributions</h3>
-        <div class="table-scroll" role="region" aria-labelledby="evaluation-next-heading" tabindex="0">
+        <h3>Tony’s top two priorities</h3>
+        <div class="summary-grid">
+          <div><strong>Restore the search results</strong><p>Give the post detail page a way back that restores the query, active filters, and scroll position. This also makes comparing several listings easier.</p></div>
+          <div><strong>Simplify the home page header</strong><p>Label the primary actions and group the secondary links so students can find the controls they need.</p></div>
+        </div>
+      </section>
+
+      <section class="writeup-block">
+        <h3 id="evaluation-heuristic-findings">Findings and recommendations</h3>
+        <div class="table-scroll" role="region" aria-labelledby="evaluation-heuristic-findings" tabindex="0">
           <table>
-            <thead><tr><th scope="col">Area</th><th scope="col">Next test or design decision</th><th scope="col">Related project work</th></tr></thead>
+            <thead><tr><th scope="col">Heuristic</th><th scope="col">What Tony observed</th><th scope="col">Recommended change</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Invitation and linked posts</th><td>Retest with a fresh account that has no posts. If the link step blocks people, compare the current flow with a way to create the needed request inside the invitation.</td><td>Cici implemented the linked-post requirement.</td></tr>
-              <tr><th scope="row">Search and listing previews</th><td>Use fixed listings to check exact terms in descriptions and synonym queries separately. Then see whether platform, time, and play style help people choose without opening several listings.</td><td>I added the description field to Have search.</td></tr>
-              <tr><th scope="row">Messages and confirmation</th><td>Test conversation-to-sidebar message sync separately from the status change after rescheduling. Verify that both people can tell whose turn it is to confirm.</td><td>Cici fixed chat polling and implemented the sidebar message preview.</td></tr>
-              <tr><th scope="row">Rating feedback and edits</th><td>Check whether users can tell when selecting stars saves a rating and whether they can edit a saved rating. Compare a separate pre-save confirmation step to see whether it reduces accidental submissions.</td><td>I implemented two-way ratings and editing after submission.</td></tr>
+              <tr><th scope="row">Visibility of system status</th><td>The search bar went blank after Tony opened one of two results for “photography,” so the originating query was no longer visible.</td><td>Keep the query in the search bar on the post detail page.</td></tr>
+              <tr><th scope="row">Match between system and the real world</th><td>“Generative” sounded like generative AI in the create-post flow, even with the short explanation below it.</td><td>Rename the category to “Make something” and keep the example.</td></tr>
+              <tr><th scope="row">User control and freedom</th><td>A post detail page gave Tony no direct route back to search results. The logo returned him to all posts.</td><td>Add a “Back to search results” link that restores the query, filters, and scroll position.</td></tr>
+              <tr><th scope="row">Consistency and standards</th><td>“Have / Need,” “Looking For,” and “What Could Someone Do for You?” referred to the same exchange concept across different screens.</td><td>Use a common pair, such as “What I Offer” and “What I’m Looking For,” with short clarifying labels where useful.</td></tr>
+              <tr><th scope="row">Error prevention</th><td>“Send Offer” stayed disabled until Tony selected one of his posts, with no explanation near the button.</td><td>Mark the selection as required and show “Please select a post first” next to the button.</td></tr>
+              <tr><th scope="row">Recognition rather than recall</th><td>The home page category icons lacked visible text, leaving new users to infer what each icon meant.</td><td>Add short labels or tooltips on hover and keyboard focus. Keep the accessible names for screen readers.</td></tr>
+              <tr><th scope="row">Flexibility and efficiency of use</th><td>Without a direct way back to search results, comparing multiple posts took extra steps. Tony’s review focused on browsing efficiency.</td><td>Restore the previous search or let users preview details from the results list.</td></tr>
+              <tr><th scope="row">Aesthetic and minimalist design</th><td>Search, the Have / Need toggle, category icons, and Create, Manage, Trade, and Profile links crowded the same header.</td><td>Label the primary actions and group secondary links.</td></tr>
+              <tr><th scope="row">Help users recognize, diagnose, and recover from errors</th><td>An empty form asked Tony to add offer details or choose “Open to Offers.” He had to expand each section to find that option.</td><td>Name the section in the message or link to the control. Keep other required-field messages next to their inputs.</td></tr>
+              <tr><th scope="row">Help and documentation</th><td>A question-mark icon gave little indication of what help covered. Once opened, the panel clearly explained searching, viewing posts, and sending offers, with links to more tutorials.</td><td>Label the control “Search &amp; Trade Help” or add a descriptive tooltip.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="writeup-block">
+        <h3>How this builds on Phase 1</h3>
+        <p>Phase 1 showed that the linked-post step caused difficulty. Tony’s review pinpointed a specific explanation the interface was missing beside “Send Offer.” The review also identified a separate browsing problem and gave us a way to retest it. Open a result, return to the list, and check that the prior query, filters, and position are restored.</p>
+      </section>
+    </div>
+  </template>
+
+  <template id="core-testing-strategies-overview">
+    <div class="writeup">
+      <p>I was responsible for testing the backend post search and matching module in Grinnskills. Students can search by keyword or tag, or look for matches for a post of their own. That flow spans the HTTP endpoint, Elasticsearch queries, database snapshots, candidate filtering, and scheduled index updates.</p>
+      <p>Early in the project, I wrote tests for matching and post snapshots and later updated the snapshot tests when the fields changed. I also drew on the team’s existing search-service tests. On <code>WYF-testing</code>, I used Copilot to help add regression cases and checked the test results and coverage reports.</p>
+
+      <section class="writeup-block">
+        <h3 id="testing-suite-coverage">Project-wide coverage</h3>
+        <p>I measured the backend with JaCoCo and the frontend with Vitest’s V8 coverage provider. The backend run included three opt-in tests against a local Elasticsearch instance. The frontend figures come from an earlier Vitest run on the same branch.</p>
+        <div class="table-scroll" role="region" aria-labelledby="testing-suite-coverage" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Suite</th><th scope="col">Tests passed</th><th scope="col">Line coverage</th><th scope="col">Branch coverage</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Backend · JaCoCo</th><td>744</td><td>2,279 / 2,473 (92.16%)</td><td>684 / 840 (81.43%)</td></tr>
+              <tr><th scope="row">Frontend · Vitest and V8</th><td>516</td><td>3,014 / 3,430 (87.87%)</td><td>3,676 / 4,730 (77.71%)</td></tr>
             </tbody>
           </table>
         </div>
@@ -1335,9 +1300,243 @@ return new SearchResponse(normalized, postFeedService.getPostsInOrder(ids));</co
     </div>
   </template>
 
+  <template id="core-testing-strategies-coverage">
+    <div class="writeup">
+      <h3 id="testing-component-coverage">Search and matching coverage</h3>
+      <div class="table-scroll" role="region" aria-labelledby="testing-component-coverage" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Component</th><th scope="col">Lines</th><th scope="col">Branches</th><th scope="col">Behaviors tested</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>PostSearchService</code></th><td>58 / 58</td><td>28 / 28</td><td>Normalizes queries, filters by tag, applies result limits and date ordering, preserves hit order, and handles search errors.</td></tr>
+            <tr><th scope="row"><code>PostOfferSourceImpl</code></th><td>19 / 19</td><td>4 / 4</td><td>Maps database records to snapshots, filters disabled posts, reads snapshots in bulk, and retrieves visible post IDs.</td></tr>
+            <tr><th scope="row"><code>MatchService</code></th><td>35 / 35</td><td>6 / 6</td><td>Checks that a source post exists and belongs to the current user, filters candidates, and preserves candidate order, scores, and mutual-match indicators.</td></tr>
+            <tr><th scope="row"><code>MatchIndexSyncService</code></th><td>41 / 41</td><td>14 / 15</td><td>Converts snapshots in batches, builds search tags, removes stale documents, and skips deletion when there are no stale documents.</td></tr>
+            <tr><th scope="row"><code>PostSearchController</code></th><td>16 / 16</td><td>5 / 5</td><td>Checks sign-in requirements, Have and Need modes, repeated tag and limit parameters, and unsupported modes.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section class="writeup-block">
+        <h3>What remains outside these tests</h3>
+        <p>All executable lines in the five classes ran. JaCoCo recorded one unexecuted branch in <code>MatchIndexSyncService</code>. Both values of the contact-mode enum are tested. The remaining branch is the compiler-generated default for the <code>switch</code>, which neither current enum value can reach.</p>
+        <p>The tests call the indexing service directly and use a separate Elasticsearch instance to verify search behavior. Checking when the task actually fires in deployment, how long indexing takes under production data volumes, and how ranking behaves at that scale still requires system testing or deployment data.</p>
+      </section>
+    </div>
+  </template>
+
+  <template id="core-testing-strategies-test-types">
+    <div class="writeup">
+      <h3>What each test type verifies</h3>
+      <div class="summary-grid">
+        <div><strong>JUnit and Mockito</strong><p>I used controlled search hits and data-source responses to test query construction, candidate handling, and index updates. One test supplies hits with known scores and checks that invisible candidates are filtered out while the others keep their order, scores, and mutual-match indicators.</p></div>
+        <div><strong>Spring Data JPA and H2</strong><p>I used the JPA mappings and a test database to check which posts are visible and how their fields appear in the resulting snapshots.</p></div>
+        <div><strong>MockMvc</strong><p>I sent requests through the HTTP route to check how it parses search parameters, handles each mode, rejects unsupported modes, and passes ranked IDs to the post lookup service.</p></div>
+        <div><strong>Elasticsearch 9.4.5</strong><p>I checked case-insensitive matching and typo tolerance, whether a title hit outranks a description-only hit, and newest-first ordering for tag-only searches. Each test created and cleaned up its own index.</p></div>
+      </div>
+    </div>
+  </template>
+
+  <template id="core-testing-infrastructure-overview">
+    <div class="writeup">
+      <p>I run the backend tests through Maven Wrapper and the frontend tests through npm. Our GitHub Actions workflow runs those suites automatically on pull requests and pushes to <code>main</code>, so reviewers can see the results alongside the code changes.</p>
+      <div class="summary-grid">
+        <div><strong>Backend</strong><p>From <code>backend/</code>, run <code>./mvnw -B test -Pcoverage</code> to execute the suite and generate the JaCoCo report.</p></div>
+        <div><strong>Frontend</strong><p>After installing dependencies, run <code>npm run test:coverage</code> from <code>frontend/</code> to run Vitest and generate the V8 coverage report.</p></div>
+      </div>
+      <section class="writeup-block">
+        <h3>What runs on GitHub</h3>
+        <p>The <code>Tests</code> workflow added in PR #136 runs separate backend and frontend jobs. The backend uses Java 21, Maven, and JaCoCo. The frontend uses Node.js 24, npm, and Vitest. Results appear in the PR checks, the run summary shows coverage, and the full reports are available as workflow artifacts.</p>
+        <p>Jenkins handles deployment. We run Playwright separately for browser end-to-end testing. The backend also has three opt-in tests that can be enabled by supplying an isolated local Elasticsearch instance.</p>
+        <p class="context"><a href="https://github.com/grinnell-csc324-fall-2026/skill-trade/actions/runs/47262025037">PR #136 test run</a> · <a href="https://github.com/grinnell-csc324-fall-2026/skill-trade/actions/runs/47884504020">Test run after merge to main</a></p>
+      </section>
+    </div>
+  </template>
+
+  <template id="core-testing-infrastructure-pr-case">
+    <div class="writeup">
+      <h3>A search regression caught in PR #145</h3>
+      <p>The old search code truncated a query at 200 UTF-16 code units. If a query began with 199 ASCII letters followed by an emoji, the cut fell between the emoji’s two code units. The resulting string ended with an unpaired surrogate.</p>
+      <ol class="questions">
+        <li><strong>Reproduce the defect in CI.</strong> I turned the boundary case we had found locally into the JUnit test <code>normalizeDoesNotSplitEmojiAtLimit</code>. Commit <code>a3d2dc3</code> added the test with the existing implementation still in place. GitHub Actions ran it on the draft PR. It was the only failing backend test, and the backend check failed. <a href="https://github.com/grinnell-csc324-fall-2026/skill-trade/actions/runs/49707848035/job/153120794773">Failing backend run</a></li>
+        <li><strong>Verify the fix on the same PR.</strong> Commit <code>51addb3</code> kept the 200-unit limit and moved the cut back one unit when it would split a surrogate pair. The next run passed the original regression test and both the frontend and backend checks. The backend reported 742 passed and three skipped. The skipped tests require an Elasticsearch instance. <a href="https://github.com/grinnell-csc324-fall-2026/skill-trade/actions/runs/49708236214">Passing run</a></li>
+      </ol>
+      <p>The failed check named the exact assertion, and the next run verified the fix. A reviewer could see both from the PR without recreating the long search query locally. The test also checks future PRs for the same regression. <a href="https://github.com/grinnell-csc324-fall-2026/skill-trade/pull/145">Draft PR #145</a></p>
+    </div>
+  </template>
+
+  <template id="core-testing-infrastructure-more-evidence">
+    <div class="writeup">
+      <section>
+        <h3>Playwright reproduced a login redirect</h3>
+        <p>While running the real login flow locally, Oskar saw the browser reach the home page and return to the login page about 40 milliseconds later. The page acted on stale signed-out state while <code>CurrentProfileProvider</code> was refreshing the user’s profile. Existing unit tests used fixed states, so they missed that transition.</p>
+        <p>The browser trace captured the order of requests and route changes. The fix marked the profile as loading during the refresh. The team added a regression test that failed before the fix and passed afterward, then repeated the browser flow and confirmed that it stayed on the home page. <a href="https://github.com/grinnell-csc324-fall-2026/skill-trade/pull/121">PR #121</a></p>
+      </section>
+      <section class="writeup-block">
+        <h3>The backend check now fails when reports are missing</h3>
+        <p>While reviewing the Actions workflow, I found that its backend check returned success when Maven Surefire produced no XML reports. I reproduced that behavior locally using the workflow’s shell script and a temporary reports directory.</p>
+        <p>The fix checks that reports exist before scanning them for test failures. Local verification showed that missing reports and reports containing failures or errors stop the check, while passing reports succeed. <a href="https://github.com/grinnell-csc324-fall-2026/skill-trade/commit/04af800">Workflow fix</a></p>
+      </section>
+    </div>
+  </template>
+
+  <template id="core-process-overview">
+    <div class="writeup">
+      <p>We worked in sprints, tracked work as GitHub issues, and merged every change through a pull request with automated tests. This page describes what we did, how well we kept it up, and what got in the way.</p>
+
+      <section class="writeup-block">
+        <h3>Practices we used</h3>
+        <div class="summary-grid">
+          <div><strong>Sprints with per-person plans</strong><p>Six sprints: 1.1–1.3 for the MVP, then 2.1 (Nov 2–8), 2.2 (Nov 9–15) and 2.3 (Nov 16–29). The Sprint 2 plan names a lead area for each of us: Cici on exchanges, ratings and security; Oskar on the frontend, tutorial and accessibility; me on the backend, testing, CI and deployment. After Sprint 1 we wrote a retrospective listing what to change.</p></div>
+          <div><strong>Issues as the unit of work</strong><p>73 issues, 58 closed, 42 with an assignee. We did not use labels or milestones; sprint plans live in <code>docs/sprints/</code>.</p></div>
+          <div><strong>Pull requests with a template</strong><p>72 pull requests, 68 merged. The template asks for a summary, linked issue, how it was tested, documentation, and a security checklist. <code>CONTRIBUTING.md</code> sets branch names, commit messages, pre-PR checks, and a review checklist.</p></div>
+          <div><strong>Automated checks and release</strong><p>A GitHub Actions workflow (PR <a href="https://github.com/grinnell-csc324-fall-2026/skill-trade/pull/136">#136</a>) runs backend tests with coverage and the frontend tests on every pull request and push to <code>main</code>. Jenkins handles deployment.</p></div>
+          <div><strong>Written process audit</strong><p>Issue #81 produced <code>docs/code-quality-process.md</code>, which lists which checks existed, which did not, and what we proposed to add.</p></div>
+        </div>
+      </section>
+    </div>
+  </template>
+
+  <template id="core-process-follow-through">
+    <div class="writeup">
+      <p>We kept the sprint rhythm and the pull request routine. The weakest habits were code review and keeping pull requests small.</p>
+
+      <section class="writeup-block">
+        <h3 id="process-numbers-heading">What the repository shows</h3>
+        <div class="table-scroll" role="region" aria-labelledby="process-numbers-heading" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Practice</th><th scope="col">What we agreed</th><th scope="col">What happened</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Code review</th><td>“Use pull requests and code reviews” (Sprint 1 retrospective). <code>CONTRIBUTING.md</code> still lists approval as recommended, pending team agreement.</td><td>13 of 72 pull requests have a formal GitHub review; 55 of the 68 merged pull requests were merged without one.</td></tr>
+              <tr><th scope="row">Small pull requests</th><td>Keep each pull request small and focused.</td><td>The median merged pull request changed about 670 lines.</td></tr>
+              <tr><th scope="row">Steady pace</th><td>Spread work across each sprint.</td><td>31 pull requests merged in two weeks of October and 13 in the last week of November, with only a few per week in between.</td></tr>
+              <tr><th scope="row">Automated tests</th><td>Run tests before merging.</td><td>Done on every pull request once the workflow existed. In PR <a href="https://github.com/grinnell-csc324-fall-2026/skill-trade/pull/145">#145</a> it caught a real search bug.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>These counts include formal GitHub reviews only. Discussion in chat or in comments is not counted.</p>
+      </section>
+
+      <section class="writeup-block">
+        <h3>What improved</h3>
+        <p>Our own audit found gaps: no coverage tool, lint rules that only warned, and static analysis that never ran automatically. We then added coverage reporting, made lint errors fail the build, and added <code>npm run check</code>, which runs lint, tests and build in order.</p>
+      </section>
+    </div>
+  </template>
+
+  <template id="core-process-obstacles">
+    <div class="writeup">
+      <p>Four things got in the way of working the way we planned.</p>
+
+      <section class="writeup-block">
+        <div class="summary-grid">
+          <div><strong>Integration took longer than planned</strong><p>The Sprint 1 retrospective says features built separately took more time than expected to connect, and fixing one thing sometimes broke another.</p></div>
+          <div><strong>Testing and CI started late</strong><p>The backlog item for CI stayed open until after the class lesson on CI, and automated tests on pull requests only became routine after PR <a href="https://github.com/grinnell-csc324-fall-2026/skill-trade/pull/136">#136</a>.</p></div>
+          <div><strong>Passing locally did not mean passing in the build</strong><p>Deployment builds #42 and #43 failed because one test needed a real Redis server that the build container did not have (PR <a href="https://github.com/grinnell-csc324-fall-2026/skill-trade/pull/133">#133</a>).</p></div>
+          <div><strong>Deadlines</strong><p>Merges came in bursts around deadlines, in the same weeks when review was thinnest.</p></div>
+        </div>
+      </section>
+
+      <section class="writeup-block">
+        <h3>Citation</h3>
+        <p>This page was written with the assistance of Claude (Anthropic, model Claude Sonnet 5.5). Claude gathered the figures on this page from the repository’s git history, pull requests, issues and <code>docs/</code> files, and drafted the text. The figures come from those sources.</p>
+      </section>
+    </div>
+  </template>
+
+  <template id="core-collaboration-bug">
+    <div class="writeup">
+      <p><strong>Resolving a bug: Jenkins deployment builds failing (PR <a href="https://github.com/grinnell-csc324-fall-2026/skill-trade/pull/133">#133</a>).</strong></p>
+
+      <section class="writeup-block">
+        <h3>What I did</h3>
+        <p>Deployment builds <code>GrinnSkills-CD</code> #42 and #43 failed with five <code>RedisConnectionFailureException</code> errors. The cause was in <code>AdminControllerTests</code>, which did not extend <code>RedisTestSupport</code> like the other API tests, so it tried to reach a real Redis at <code>127.0.0.1:6379</code>. I changed it to use the same in-process Redis server (merged Nov 30).</p>
+      </section>
+      <section class="writeup-block">
+        <h3>Why it needed communication, and what was hard</h3>
+        <p>The failure appeared only inside the Jenkins build container. Each of us ran Redis locally, so the test passed on every developer machine and nobody saw the problem until a deployment broke. It could not be reproduced on a machine that already had Redis running, so the cause had to be found from the Jenkins build output. The pull request was merged without a written review, which is one of the gaps described on the Process page.</p>
+      </section>
+    </div>
+  </template>
+
+  <template id="core-collaboration-pull-request">
+    <div class="writeup">
+      <p><strong>Filing a pull request that needed back-and-forth: reporting (PRs <a href="https://github.com/grinnell-csc324-fall-2026/skill-trade/pull/106">#106</a>, <a href="https://github.com/grinnell-csc324-fall-2026/skill-trade/pull/107">#107</a>, <a href="https://github.com/grinnell-csc324-fall-2026/skill-trade/pull/109">#109</a>).</strong></p>
+
+      <section class="writeup-block">
+        <h3>What I did</h3>
+        <p>I built the backend and frontend for reporting posts and users (issue #53). PR #106 added reporting with screenshot storage and Teams notifications. PR #107 replaced it with a Community Rule selector. PR #109 then combined reporting with Have/Need search and two-way ratings.</p>
+      </section>
+      <section class="writeup-block">
+        <h3>Why it needed communication</h3>
+        <p>Oskar was building the walkthrough tutorial and Community Agreement on a separate branch. He checked my pull request against his branch and left a detailed comment on #107:</p>
+        <ul class="questions">
+          <li>a merge conflict in <code>SettingsPage.jsx</code>, where both branches added a section under the settings form;</li>
+          <li>that my interim rule keys (<code>no-money</code>, <code>respect-partner</code>) matched his real agreement keys, so the selector could read from <code>GET /api/agreement</code> instead of a local list;</li>
+          <li>that the report menu would also appear on the tutorial’s pretend post, where reporting it would fail;</li>
+          <li>that the chat Report button was still a disabled placeholder.</li>
+        </ul>
+      </section>
+      <section class="writeup-block">
+        <h3>Difficulty and resolution</h3>
+        <p>The two features overlapped in files neither of us had merged. I closed #107 and put all the reporting commits into #109, together with the settings conflict fix, the rule selector reading from <code>GET /api/agreement</code>, and hiding the Report menu on the tutorial post.</p>
+      </section>
+    </div>
+  </template>
+
+  <template id="core-collaboration-review">
+    <div class="writeup">
+      <p><strong>Reviewing pull requests: <a href="https://github.com/grinnell-csc324-fall-2026/skill-trade/pull/38">#38</a> and <a href="https://github.com/grinnell-csc324-fall-2026/skill-trade/pull/39">#39</a>.</strong></p>
+
+      <section class="writeup-block">
+        <h3>What I reviewed</h3>
+        <div class="summary-grid">
+          <div><strong>PR #38 · Oskar · Endless scrolling feed</strong><p>A cursor-based <code>GET /api/posts</code> endpoint and a scrolling main page (880 added lines, 21 files). The main page still used mock posts at that point.</p></div>
+          <div><strong>PR #39 · Cici · Resend email delivery for login codes</strong><p>Sends real login emails, picks the provider with an environment variable, never logs codes or the API key in Resend mode, and refuses to start if its settings are missing (615 added lines, 13 files).</p></div>
+        </div>
+      </section>
+      <!-- TODO (author): add what you actually checked in each PR and any questions you raised. -->
+      <section class="writeup-block">
+        <h3>Difficulty</h3>
+        <p>Both reviews are approvals without written comments on GitHub, so the pull request threads do not show what I checked or whether I raised any questions. Our review checklist asks for comments on GitHub so reviews can be read later, so this is a gap in how I recorded the reviews.</p>
+      </section>
+    </div>
+  </template>
+
+  <template id="core-collaboration-ci-catch">
+    <div class="writeup">
+      <p><strong>A bug caught by CI before merge: Unicode truncation in search (PR <a href="https://github.com/grinnell-csc324-fall-2026/skill-trade/pull/145">#145</a>).</strong></p>
+
+      <section class="writeup-block">
+        <h3>What I did</h3>
+        <p>While checking search and matching coverage, I found that search queries were cut at 200 UTF-16 units, which could leave half an emoji at the cut point. I opened a draft pull request that first committed only a failing regression test, then the fix.</p>
+      </section>
+      <section class="writeup-block">
+        <h3 id="ci-evidence-heading">Evidence from the workflow</h3>
+        <div class="table-scroll" role="region" aria-labelledby="ci-evidence-heading" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Commit</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>a3d2dc3</code></th><td>Backend failed. <code>PostSearchServiceTests.normalizeDoesNotSplitEmojiAtLimit</code> was the only failing test.</td></tr>
+              <tr><th scope="row"><code>51addb3</code></th><td>Backend and frontend passed. The fix keeps the 200-unit limit and moves the cut back one unit when it would split a pair. The final run had 745 backend tests, no failures, and three skipped optional Elasticsearch tests.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="writeup-block">
+        <h3>Difficulty</h3>
+        <p>The workflow does not start an Elasticsearch service, so the real-Elasticsearch tests are opt-in and skipped in CI. I documented that in the pull request instead of hiding it. The pull request is still open as a draft.</p>
+      </section>
+
+      <section class="writeup-block">
+        <h3>Citation</h3>
+        <p>This page was written with the assistance of Claude (Anthropic, model Claude Sonnet 5.5). Claude read the pull requests, issues, review records and comments cited on this page and drafted the text. The facts come from those sources.</p>
+      </section>
+    </div>
+  </template>
+
   <template id="core-infrastructure-overview">
     <div class="writeup">
-      <p>GrinnSkill is a skill-exchange platform for Grinnell students. Our infrastructure supports local development, automated testing, and coordinated releases of the React frontend and Spring Boot API.</p>
+      <p>Grinnskills is a skill-exchange platform for Grinnell students. Our infrastructure supports local development, automated testing, and coordinated releases of the React frontend and Spring Boot API.</p>
 
       <section class="writeup-block">
         <h3>From development to release</h3>
@@ -1458,14 +1657,14 @@ return new SearchResponse(normalized, postFeedService.getPostsInOrder(ids));</co
       <p>For my CSC 324 tech tutorial, I introduced Docker and showed how to start an Nginx container from an image, open the site in a browser, and stop the container. I will attach the Docker Tech Talk slides here.</p>
 
       <section class="writeup-block">
-        <h3>How Docker fits into GrinnSkill</h3>
-        <p>Preparing the tutorial taught me to build an image from a Dockerfile and then create a container from that image. In GrinnSkill, our local Docker scripts start MySQL, Elasticsearch, and Redis before we start Spring Boot. Sharing the same images and startup settings saves each developer from installing and configuring those services separately.</p>
+        <h3>How Docker fits into Grinnskills</h3>
+        <p>Preparing the tutorial taught me to build an image from a Dockerfile and then create a container from that image. In Grinnskills, our local Docker scripts start MySQL, Elasticsearch, and Redis before we start Spring Boot. Sharing the same images and startup settings saves each developer from installing and configuring those services separately.</p>
       </section>
 
       <section class="writeup-block">
         <h3>Why we kept Docker</h3>
         <p>Docker made it easier to start the same set of dependencies on different machines. We still had to configure ports, environment variables, and volumes, and wait for the services to be ready. I also looked into Podman. It supports many familiar Docker commands and can run containers as an unprivileged Linux user without a central daemon. Docker Engine also has a rootless mode.</p>
-        <p>I would keep Docker for GrinnSkill because the team already has shared startup scripts. On a Linux machine with restricted administrator access, I would consider Podman and check that the scripts’ port mappings and volume mounts behave as expected.</p>
+        <p>I would keep Docker for Grinnskills because the team already has shared startup scripts. On a Linux machine with restricted administrator access, I would consider Podman and check that the scripts’ port mappings and volume mounts behave as expected.</p>
       </section>
 
       <section class="writeup-block">
@@ -1549,7 +1748,7 @@ docker network rm learning-net</code></pre>
 
   <template id="core-self-learning-storage">
     <div class="writeup">
-      <p>A named volume is managed by Docker and is useful for database files. A bind mount makes a specific host file or directory available inside a container. GrinnSkill’s MySQL startup script uses a named volume mounted at <code>/var/lib/mysql</code>.</p>
+      <p>A named volume is managed by Docker and is useful for database files. A bind mount makes a specific host file or directory available inside a container. Grinnskills’s MySQL startup script uses a named volume mounted at <code>/var/lib/mysql</code>.</p>
       <section class="writeup-block">
         <h3 id="docker-storage-create">Create a database on a named volume</h3>
         <p>This exercise uses a separate MySQL container and a local practice password. The database port stays inside the container.</p>
@@ -1591,33 +1790,340 @@ curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8083/</code></pre>
     </div>
   </template>
 
+  <template id="advanced-testing-technologies-overview">
+    <div class="writeup">
+      <p>I added property-based tests to the Grinnskills Java backend with <strong>jqwik 1.9.2</strong>. I chose rules that should hold across a wide range of inputs, such as keeping a search query valid at its length limit and preserving a feed cursor when it is encoded and decoded. I wrote generators for the inputs most likely to expose mistakes, including long Unicode strings, timestamps near their limits, combinations of privacy settings, and sequences of login state changes.</p>
+      <div class="summary-grid">
+        <div><strong>35 properties across eight test classes</strong><p>The properties set a combined budget of 76,800 trials per run.</p></div>
+        <div><strong>Three search failures exposed</strong><p>Generated queries uncovered a split emoji, a trailing space after truncation, and inconsistent handling of no-break spaces.</p></div>
+        <div><strong>Nine behavioral mutations detected</strong><p>Every behavior-changing mutation in the recorded experiment caused a property to fail. The tenth mutation left behavior unchanged.</p></div>
+      </div>
+      <section class="writeup-block">
+        <h3>What I would test next</h3>
+        <p>I would use a state model for the offer-to-exchange workflow. A generator could vary the order of proposing an offer, accepting it, and cancelling it. A small reference model could then check the allowed state transitions against the persisted state after each step. I would start with Spring Data JPA and H2 and keep database-specific locking and concurrent updates covered by separate integration tests.</p>
+      </section>
+    </div>
+  </template>
+
+  <template id="advanced-testing-technologies-properties">
+    <div class="writeup">
+      <p>I used round-trip properties for encoding, idempotence for normalization, and a reference model for checking state changes. Each generator targets combinations or boundaries that a short list of examples would cover unevenly.</p>
+      <section class="writeup-block">
+        <h3 id="advanced-properties-heading">What the eight test classes validate</h3>
+        <div class="table-scroll" role="region" aria-labelledby="advanced-properties-heading" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Area</th><th scope="col">Properties</th><th scope="col">What I generated and checked</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="../../src/test/java/com/grinnskill/grinnskills/match/PostSearchNormalizationProperties.java">Search normalization</a></th><td>8</td><td>Long queries with emoji, tabs, and no-break spaces. Queries stay within 200 UTF-16 code units, normalize consistently, preserve word order, and keep surrogate pairs intact. Tags stay trimmed, unique, in input order, and within the 30-tag limit. Result limits stay within 1–50.</td></tr>
+              <tr><th scope="row"><a href="../../src/test/java/com/grinnskill/grinnskills/post/FeedCursorProperties.java">Feed cursor</a></th><td>4</td><td>Extreme timestamps, arbitrary IDs, and malformed payloads. Encoding uses the URL-safe Base64 alphabet, valid cursors round-trip, and invalid values produce the expected application error.</td></tr>
+              <tr><th scope="row"><a href="../../src/test/java/com/grinnskill/grinnskills/auth/LoginThrottleProperties.java">Login verification</a></th><td>8</td><td>Sequences of up to 200 verification, resend, and reset events. I compared the implementation against a simple model after every step and checked cooldown bounds, progression, expiry, and the daily attempt budget.</td></tr>
+              <tr><th scope="row"><a href="../../src/test/java/com/grinnskill/grinnskills/auth/UsernameNormalizationProperties.java">Username normalization</a></th><td>3</td><td>Case variants, surrounding whitespace, and email domain variants. Equivalent Grinnell usernames normalize to the same value, accepted values match the allowed format, and other domains are rejected.</td></tr>
+              <tr><th scope="row"><a href="../../src/test/java/com/grinnskill/grinnskills/profile/ProfilePrivacyProperties.java">Profile visibility</a></th><td>4</td><td>Privacy switches, three audience types, missing fields, and photos. Public fields are visible as expected, deleted accounts expose only the display label, and making a field private can only reduce what a public viewer sees.</td></tr>
+              <tr><th scope="row"><a href="../../src/test/java/com/grinnskill/grinnskills/image/ImageUrlProperties.java">Image URLs</a></th><td>2</td><td>Generated image IDs and invalid URL variants. Local image references round-trip, and every accepted URL matches the canonical format for a valid ID.</td></tr>
+              <tr><th scope="row"><a href="../../src/test/java/com/grinnskill/grinnskills/exchange/dto/MessagePreviewProperties.java">Chat previews</a></th><td>3</td><td>Short and long messages that include emoji. The preview stays within 100 code points plus the ellipsis, preserves the correct prefix, and carries the photo and sender flags.</td></tr>
+              <tr><th scope="row"><a href="../../src/test/java/com/grinnskill/grinnskills/auth/SameOriginGuardProperties.java">Request origin checks</a></th><td>3</td><td>Generated hosts, ports, and HTTP methods. Same-origin writes pass, writes from a different host or port receive HTTP 403, and read requests pass the origin guard.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </template>
+
+  <template id="advanced-testing-technologies-evidence">
+    <div class="writeup">
+      <section class="writeup-block">
+        <h3 id="advanced-search-findings">Three counterexamples in search normalization</h3>
+        <p>All three came from the first run of <code>PostSearchNormalizationProperties</code>. The surrogate-pair problem is the search regression also documented in Core Testing Infrastructure. The property suite found two additional normalization failures. <a href="#core/testing-infrastructure/pr-case">Core PR regression</a> · <a href="pbt-evidence/before-fix-PostSearchNormalizationProperties.txt">Before-fix test report</a></p>
+        <div class="table-scroll" role="region" aria-labelledby="advanced-search-findings" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Generated input</th><th scope="col">Observed failure</th><th scope="col">Correction</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Emoji spanning the length limit</th><td>The cut left an unpaired UTF-16 surrogate in the query passed to Elasticsearch.</td><td>Move the cut back one code unit when it would split a surrogate pair.</td></tr>
+              <tr><th scope="row">Whitespace at the length limit</th><td>Truncation left a trailing space. Running normalization again removed it and changed the result.</td><td>Strip the truncated result before returning it.</td></tr>
+              <tr><th scope="row">Adjacent no-break spaces</th><td>The whitespace matcher left repeated no-break spaces in the normalized query.</td><td>Use a Unicode-aware whitespace matcher.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The completion report records all eight search properties and the existing search unit tests passing after the correction. <a href="pbt-evidence/after-fix-summary.txt">Passing property-test summary</a> · <a href="../../src/main/java/com/grinnskill/grinnskills/match/PostSearchService.java">Search implementation</a></p>
+      </section>
+      <section class="writeup-block">
+        <h3>How I checked whether the properties were effective</h3>
+        <p>I tested ten temporary mutations of the implementation one at a time. The suite caught all nine changes that affected behavior. For example, the feed cursor round-trip property failed when a cursor lost nanosecond precision, and the tag property failed when duplicates remained. The surviving change removed a redundant regex end anchor from image URL validation. Java’s <code>Matcher.matches()</code> still required a whole-string match. <a href="pbt-evidence/mutation-results.txt">Recorded mutation outcomes</a></p>
+      </section>
+    </div>
+  </template>
+
+  <template id="advanced-testing-technologies-running">
+    <div class="writeup">
+      <section class="writeup-block">
+        <h3>Run the suite from the backend directory</h3>
+        <pre><code>./mvnw clean test
+./mvnw test -Dtest='*Properties'</code></pre>
+        <p>The November 30, 2026 completion report records <strong>379 tests, including 35 properties, with zero failures or errors</strong> in the clean run. I configured Maven Surefire to discover <code>*Properties.java</code> alongside the existing test classes. After reverting temporary mutations, I used a clean build to make sure Maven compiled the restored source. <a href="../../pom.xml">Maven test configuration</a></p>
+      </section>
+      <section class="writeup-block">
+        <h3>Replay a failure</h3>
+        <p>When a property fails, jqwik reports the seed and tries to shrink the input to a smaller counterexample. I can reuse the seed on the property to rerun that sequence. jqwik also stores failure examples locally in <code>.jqwik-database</code> for replay on a later run.</p>
+      </section>
+      <section class="writeup-block">
+        <h3>What still needs separate evidence</h3>
+        <ul>
+          <li>The generators sample the cases they were designed to cover. Additional Unicode forms and new domain inputs may need their own generators.</li>
+          <li>The properties exercise backend logic largely in isolation. Database persistence, row locking, and live integration behavior need integration and concurrency tests.</li>
+          <li>An existing email-queue timing assertion failed once by 5 ms and passed on rerun, according to the completion notes. Its timing behavior is separate from the property-suite results.</li>
+        </ul>
+      </section>
+    </div>
+  </template>
+
   <template id="advanced-security-overview">
     <div class="writeup">
-      <p>I built a threat model for GrinnSkills and checked the code and configuration behind it. This portfolio sample focuses on <strong>five risks</strong>, ranked by how likely they were and what they could affect. I documented how I would handle each risk and verified the fix for unintended changes to an exchange.</p>
+      <p>I built a threat model for Grinnskills and checked the code and configuration behind it. It has <strong>five ranked risks</strong>, a component-by-component view of the data layer, a worst-case review of the architecture, and a plain statement of what remains. I fixed and verified one risk, added five smaller hardening changes after the review, and recorded which risks I deferred, accepted, or left out of scope.</p>
+      <p>No system is 100% secure, and the problems that hurt are usually the ones nobody has thought of yet. So I did not stop at the list of threats I could name. I also worked backward from the architecture and asked, for each component, what the worst outcome would be if it went wrong.</p>
       <div class="summary-grid">
-        <div><strong>Scope the system</strong><p>Identify browser, API, storage, integration, and deployment entry points. Mark where data or authority crosses a trust boundary.</p></div>
+        <div><strong>Scope the system</strong><p>Identify browser, API, storage, integration, and deployment entry points. Split the data layer into its own components, because each one is a place where the application can misread or mishandle data.</p></div>
         <div><strong>Describe and triage threats</strong><p>Record the actor, action, attack, asset, and effect or objective. Use STRIDE to check coverage, then compare likelihood, impact, and cost to decide how to respond.</p></div>
-        <div><strong>Review code and verify a fix</strong><p>Trace browser requests that change state, confirm the origin-checking gap, add a Spring MVC guard, and verify the behavior with regression tests.</p></div>
+        <div><strong>Work backward from the worst case</strong><p>Take each component in the architecture, ask what would be most damaging if it failed, and spend review time on the largest blast radius first.</p></div>
+        <div><strong>Review code and verify fixes</strong><p>Trace browser requests that change state, confirm the origin-checking gap, add a Spring MVC guard, and verify the behavior with regression tests. Add smaller guards where the worst-case review found a gap.</p></div>
+        <div><strong>State what remains</strong><p>List what is fixed, deferred, accepted, out of scope, and not examined, with the reason for each trade-off.</p></div>
       </div>
     </div>
   </template>
 
   <template id="advanced-security-surface">
     <div class="writeup">
-      <p>I modeled the React client, Spring Boot API, data stores, image storage, external notifications, and release pipeline. The November 30 review described a VM reached over an SSH tunnel. Exposure-dependent ratings belong to that review context.</p>
+      <p>I modeled the React client, Spring Boot API, data stores, image storage, external notifications, and release pipeline. The November 30 review described the SSH-only lab environment. The deployment notes also document a public HTTPS route. The map follows that documented route, and I use public exposure when ranking the open risks. I did not verify the live proxy settings. <a href="#core/infrastructure/deployment">Grinnskills deployment notes</a></p>
       <section class="writeup-block">
         <h3 id="security-boundaries-heading">Trust boundaries and data flows</h3>
-        <ol class="boundary-map" role="list" aria-label="Application request path">
-          <li><strong>Browser</strong><small>React UI and session cookie</small></li>
-          <li><strong>Application</strong><small>Spring Boot API behind the proxy</small></li>
-          <li><strong>Data layer</strong><small>MySQL, Redis, Elasticsearch, and image files</small></li>
-        </ol>
+        <figure class="architecture-figure" aria-labelledby="security-diagram-heading">
+          <div class="diagram-heading">
+            <h4 id="security-diagram-heading">Grinnskills attack surface</h4>
+            <button class="diagram-action" data-expand-diagram type="button" aria-haspopup="dialog">Expand diagram</button>
+          </div>
+          <div class="architecture-viewport security-diagram" role="region" aria-label="Scrollable attack surface diagram" tabindex="0">
+            <svg viewBox="0 0 1360 635" role="img" lang="en" aria-labelledby="security-archify-diagram-title security-archify-diagram-description" data-preset="classic" data-quality-profile="showcase">
+        <title id="security-archify-diagram-title">Grinnskills attack surface</title>
+        <desc id="security-archify-diagram-description">The browser reaches Spring Boot through the public Caddy edge and campus Nginx proxy. Spring Boot connects to MySQL, Redis, Elasticsearch, local image files, logs and configuration, and the Resend and Teams integrations. Jenkins delivers releases to the campus VM.</desc>
+        <!-- Definitions -->
+        <defs>
+          <marker id="security-arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-default" />
+          </marker>
+          <marker id="security-arrowhead-emphasis" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-emphasis" />
+          </marker>
+          <marker id="security-arrowhead-security" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-security" />
+          </marker>
+          <marker id="security-arrowhead-dashed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-dashed" />
+          </marker>
+          <pattern id="security-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" class="c-grid" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+
+        <!-- Background Grid -->
+        <rect width="100%" height="100%" fill="url(#security-grid)" />
+
+        <!-- Boundaries (behind everything) -->
+
+
+        <!-- Connection paths (before components for correct z-order) -->
+        <path data-edge-from="browser" data-edge-to="edge" data-edge-label="HTTPS" data-edge-key="0" data-composition-points="183,318;264,318" d="M 183 318 L 264 318" class="a-emphasis" stroke-width="1.8" marker-end="url(#security-arrowhead-emphasis)"/>
+        <path data-edge-from="edge" data-edge-to="proxy" data-edge-label="FRP over SSH" data-edge-key="1" data-composition-points="424,318;533,318" d="M 424 318 L 533 318" class="a-emphasis" stroke-width="1.8" marker-end="url(#security-arrowhead-emphasis)"/>
+        <path data-edge-from="proxy" data-edge-to="api" data-edge-label="Same-origin API" data-edge-key="2" data-composition-points="691,318;808,318" d="M 691 318 L 808 318" class="a-emphasis" stroke-width="1.8" marker-end="url(#security-arrowhead-emphasis)"/>
+        <path data-edge-from="api" data-edge-to="sql" data-edge-key="3" data-composition-points="998,290;1074,290;1074,75.5;1150,75.5" d="M 998 290 L 1066 290 Q 1074 290 1074 282 L 1074 83.5 Q 1074 75.5 1082 75.5 L 1150 75.5" class="a-default" stroke-width="1.5" marker-end="url(#security-arrowhead)"/>
+        <path data-edge-from="api" data-edge-to="redis" data-edge-key="4" data-composition-points="998,304;1074,304;1074,189.5;1150,189.5" d="M 998 304 L 1066 304 Q 1074 304 1074 296 L 1074 197.5 Q 1074 189.5 1082 189.5 L 1150 189.5" class="a-default" stroke-width="1.5" marker-end="url(#security-arrowhead)"/>
+        <path data-edge-from="api" data-edge-to="elastic" data-edge-key="5" data-composition-points="998,318;1150,318" d="M 998 318 L 1150 318" class="a-default" stroke-width="1.5" marker-end="url(#security-arrowhead)"/>
+        <path data-edge-from="api" data-edge-to="images" data-edge-key="6" data-composition-points="998,332;1074,332;1074,437.5;1150,437.5" d="M 998 332 L 1066 332 Q 1074 332 1074 340 L 1074 429.5 Q 1074 437.5 1082 437.5 L 1150 437.5" class="a-default" stroke-width="1.5" marker-end="url(#security-arrowhead)"/>
+        <path data-edge-from="api" data-edge-to="logs" data-edge-key="7" data-composition-points="998,346;1074,346;1074,557.5;1150,557.5" d="M 998 346 L 1066 346 Q 1074 346 1074 354 L 1074 549.5 Q 1074 557.5 1082 557.5 L 1150 557.5" class="a-default" stroke-width="1.5" marker-end="url(#security-arrowhead)"/>
+        <path data-edge-from="jenkins" data-edge-to="proxy" data-edge-key="8" data-composition-points="612,106;612,286" d="M 612 106 L 612 286" class="a-dashed" stroke-width="1.5" marker-end="url(#security-arrowhead-dashed)"/>
+        <path data-edge-from="api" data-edge-to="mail" data-edge-key="9" data-composition-points="896,366;896,453;755,453;755,540" d="M 896 366 L 896 445 Q 896 453 888 453 L 763 453 Q 755 453 755 461 L 755 540" class="a-dashed" stroke-width="1.5" marker-end="url(#security-arrowhead-dashed)"/>
+        <path data-edge-from="api" data-edge-to="teams" data-edge-key="10" data-composition-points="910,366;910,453;977,453;977,540" d="M 910 366 L 910 445 Q 910 453 918 453 L 969 453 Q 977 453 977 461 L 977 540" class="a-dashed" stroke-width="1.5" marker-end="url(#security-arrowhead-dashed)"/>
+
+        <!-- Components -->
+        <g id="security-node-browser" data-node-id="browser" data-node-label="Student browser" data-node-kind="frontend" data-node-sublabel="React and session cookie" data-node-context="Architecture component">
+          <title>Student browser · React and session cookie · Architecture component</title>
+          <rect x="28" y="286" width="155" height="64" rx="6" class="c-mask"/>
+          <rect x="28" y="286" width="155" height="64" rx="6" class="c-frontend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(34 292) scale(0.6875)">
+            <rect x="2" y="3" width="12" height="10" rx="2"/>
+            <path d="M2 6.5h12"/>
+            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
+            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="105.5" y="316" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Student browser</text>
+        <text data-detail="context" x="105.5" y="332" class="t-muted" font-size="9" text-anchor="middle">React and session cookie</text>
+        </g>
+
+        <g id="security-node-edge" data-node-id="edge" data-node-label="Public HTTPS edge" data-node-kind="cloud" data-node-sublabel="Caddy on EC2" data-node-context="Architecture component">
+          <title>Public HTTPS edge · Caddy on EC2 · Architecture component</title>
+          <rect x="264" y="286" width="160" height="64" rx="6" class="c-mask"/>
+          <rect x="264" y="286" width="160" height="64" rx="6" class="c-cloud" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(270 292) scale(0.6875)">
+            <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="344" y="316" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Public HTTPS edge</text>
+        <text data-detail="context" x="344" y="332" class="t-muted" font-size="9" text-anchor="middle">Caddy on EC2</text>
+        </g>
+
+        <g id="security-node-proxy" data-node-id="proxy" data-node-label="Campus VM proxy" data-node-kind="backend" data-node-sublabel="Nginx and static files" data-node-context="Architecture component">
+          <title>Campus VM proxy · Nginx and static files · Architecture component</title>
+          <rect x="533" y="286" width="158" height="64" rx="6" class="c-mask"/>
+          <rect x="533" y="286" width="158" height="64" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(539 292) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="612" y="316" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Campus VM proxy</text>
+        <text data-detail="context" x="612" y="332" class="t-muted" font-size="9" text-anchor="middle">Nginx and static files</text>
+        </g>
+
+        <g id="security-node-api" data-node-id="api" data-node-label="Spring Boot API" data-node-kind="backend" data-node-sublabel="Application services" data-node-context="Architecture component">
+          <title>Spring Boot API · Application services · Architecture component</title>
+          <rect x="808" y="270" width="190" height="96" rx="6" class="c-mask"/>
+          <rect x="808" y="270" width="190" height="96" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(814 276) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="903" y="316" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Spring Boot API</text>
+        <text data-detail="context" x="903" y="332" class="t-muted" font-size="9" text-anchor="middle">Application services</text>
+        </g>
+
+        <g id="security-node-sql" data-node-id="sql" data-node-label="MySQL" data-node-kind="database" data-node-sublabel="Application records" data-node-context="Architecture component">
+          <title>MySQL · Application records · Architecture component</title>
+          <rect x="1150" y="48" width="175" height="55" rx="6" class="c-mask"/>
+          <rect x="1150" y="48" width="175" height="55" rx="6" class="c-database" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(1156 54) scale(0.6875)">
+            <ellipse cx="8" cy="4" rx="5" ry="2"/>
+            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="1237.5" y="73.5" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">MySQL</text>
+        <text data-detail="context" x="1237.5" y="89.5" class="t-muted" font-size="9" text-anchor="middle">Application records</text>
+        </g>
+
+        <g id="security-node-redis" data-node-id="redis" data-node-label="Redis" data-node-kind="database" data-node-sublabel="Session state" data-node-context="Architecture component">
+          <title>Redis · Session state · Architecture component</title>
+          <rect x="1150" y="162" width="175" height="55" rx="6" class="c-mask"/>
+          <rect x="1150" y="162" width="175" height="55" rx="6" class="c-database" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(1156 168) scale(0.6875)">
+            <ellipse cx="8" cy="4" rx="5" ry="2"/>
+            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="1237.5" y="187.5" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Redis</text>
+        <text data-detail="context" x="1237.5" y="203.5" class="t-muted" font-size="9" text-anchor="middle">Session state</text>
+        </g>
+
+        <g id="security-node-elastic" data-node-id="elastic" data-node-label="Elasticsearch" data-node-kind="database" data-node-sublabel="Derived search index" data-node-context="Architecture component">
+          <title>Elasticsearch · Derived search index · Architecture component</title>
+          <rect x="1150" y="288" width="175" height="55" rx="6" class="c-mask"/>
+          <rect x="1150" y="288" width="175" height="55" rx="6" class="c-database" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(1156 294) scale(0.6875)">
+            <ellipse cx="8" cy="4" rx="5" ry="2"/>
+            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="1237.5" y="313.5" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Elasticsearch</text>
+        <text data-detail="context" x="1237.5" y="329.5" class="t-muted" font-size="9" text-anchor="middle">Derived search index</text>
+        </g>
+
+        <g id="security-node-images" data-node-id="images" data-node-label="Image storage" data-node-kind="database" data-node-sublabel="Local files" data-node-context="Architecture component">
+          <title>Image storage · Local files · Architecture component</title>
+          <rect x="1150" y="410" width="175" height="55" rx="6" class="c-mask"/>
+          <rect x="1150" y="410" width="175" height="55" rx="6" class="c-database" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(1156 416) scale(0.6875)">
+            <ellipse cx="8" cy="4" rx="5" ry="2"/>
+            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="1237.5" y="435.5" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Image storage</text>
+        <text data-detail="context" x="1237.5" y="451.5" class="t-muted" font-size="9" text-anchor="middle">Local files</text>
+        </g>
+
+        <g id="security-node-logs" data-node-id="logs" data-node-label="Logs and configuration" data-node-kind="database" data-node-sublabel="Operational data" data-node-context="Architecture component">
+          <title>Logs and configuration · Operational data · Architecture component</title>
+          <rect x="1150" y="530" width="175" height="55" rx="6" class="c-mask"/>
+          <rect x="1150" y="530" width="175" height="55" rx="6" class="c-database" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(1156 536) scale(0.6875)">
+            <ellipse cx="8" cy="4" rx="5" ry="2"/>
+            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="1237.5" y="555.5" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Logs and configuration</text>
+        <text data-detail="context" x="1237.5" y="571.5" class="t-muted" font-size="9" text-anchor="middle">Operational data</text>
+        </g>
+
+        <g id="security-node-jenkins" data-node-id="jenkins" data-node-label="Jenkins" data-node-kind="backend" data-node-sublabel="Release pipeline" data-node-context="Architecture component">
+          <title>Jenkins · Release pipeline · Architecture component</title>
+          <rect x="533" y="48" width="158" height="58" rx="6" class="c-mask"/>
+          <rect x="533" y="48" width="158" height="58" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(539 54) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="612" y="75" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Jenkins</text>
+        <text data-detail="context" x="612" y="91" class="t-muted" font-size="9" text-anchor="middle">Release pipeline</text>
+        </g>
+
+        <g id="security-node-mail" data-node-id="mail" data-node-label="Resend" data-node-kind="external" data-node-sublabel="Mail provider" data-node-context="Architecture component">
+          <title>Resend · Mail provider · Architecture component</title>
+          <rect x="675" y="540" width="160" height="58" rx="6" class="c-mask"/>
+          <rect x="675" y="540" width="160" height="58" rx="6" class="c-external" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(681 546) scale(0.6875)">
+            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
+            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="755" y="567" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Resend</text>
+        <text data-detail="context" x="755" y="583" class="t-muted" font-size="9" text-anchor="middle">Mail provider</text>
+        </g>
+
+        <g id="security-node-teams" data-node-id="teams" data-node-label="Microsoft Teams" data-node-kind="external" data-node-sublabel="Notification channel" data-node-context="Architecture component">
+          <title>Microsoft Teams · Notification channel · Architecture component</title>
+          <rect x="897" y="540" width="160" height="58" rx="6" class="c-mask"/>
+          <rect x="897" y="540" width="160" height="58" rx="6" class="c-external" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(903 546) scale(0.6875)">
+            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
+            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="977" y="567" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Microsoft Teams</text>
+        <text data-detail="context" x="977" y="583" class="t-muted" font-size="9" text-anchor="middle">Notification channel</text>
+        </g>
+
+        <!-- Connection labels -->
+        <g data-detail="context" data-edge-from="browser" data-edge-to="edge" data-edge-label="HTTPS" data-edge-key="0">
+          <rect x="206.5" y="298" width="34" height="14" rx="3" class="c-mask"/>
+          <text x="223.5" y="308" class="t-backend" font-size="8" text-anchor="middle">HTTPS</text>
+        </g>
+        <g data-detail="context" data-edge-from="edge" data-edge-to="proxy" data-edge-label="FRP over SSH" data-edge-key="1">
+          <rect x="444.7" y="298" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="478.5" y="308" class="t-backend" font-size="8" text-anchor="middle">FRP over SSH</text>
+        </g>
+        <g data-detail="context" data-edge-from="proxy" data-edge-to="api" data-edge-label="Same-origin API" data-edge-key="2">
+          <rect x="708.5" y="298" width="82" height="14" rx="3" class="c-mask"/>
+          <text x="749.5" y="308" class="t-backend" font-size="8" text-anchor="middle">Same-origin API</text>
+        </g>
+
+
+
+
+
+
+
+
+
+        <!-- Boundary labels (foreground masks keep routes out of titles) -->
+
+
+        <!-- Legend -->
+
+      </svg>
+          </div>
+          <figcaption>The solid highlighted arrows follow student requests. Dashed arrows show release delivery and outbound integrations. The table explains what crosses each boundary.</figcaption>
+        </figure>
         <div class="table-scroll" role="region" aria-labelledby="security-boundaries-heading" tabindex="0">
           <table>
             <thead><tr><th scope="col">Boundary</th><th scope="col">What crosses it</th><th scope="col">What it protects</th></tr></thead>
             <tbody>
+              <tr><th scope="row">Public HTTPS edge and campus VM</th><td>Caddy terminates HTTPS on EC2. FRP over SSH carries traffic to Nginx on the campus VM, where Nginx serves React and forwards same-origin API requests to Spring Boot.</td><td>Traffic confidentiality at the public edge, forwarding integrity, and application availability.</td></tr>
               <tr><th scope="row">Browser and application</th><td>The React client sends authenticated API requests and uploads. Spring Boot returns JSON and images. Requests can originate from outside the trusted UI.</td><td>Account sessions, profiles, exchange state, messages, and images.</td></tr>
               <tr><th scope="row">Application and data layer</th><td>Spring Boot reads and writes business records in MySQL, sessions in Redis, derived search documents in Elasticsearch, and images in file storage.</td><td>Current records, account control, search integrity, and private attachments.</td></tr>
+              <tr><th scope="row">Application and external services</th><td>Verification email goes to Resend. Reports and feedback go to Microsoft Teams.</td><td>Verification data, email capacity, and the webhook credential.</td></tr>
               <tr><th scope="row">CI/CD and application VM</th><td>The release pipeline transfers artifacts and changes the running version on the host.</td><td>Release integrity, deployment access, and infrastructure credentials.</td></tr>
             </tbody>
           </table>
@@ -1631,12 +2137,38 @@ curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8083/</code></pre>
           <div><strong>Assets to protect</strong><p>Accounts and sessions, student profile details, chats and photos, email quotas and reputation, service availability, admin privileges, ratings, and deployment credentials.</p></div>
         </div>
       </section>
+      <section class="writeup-block">
+        <h3 id="data-layer-heading">The data layer, one component at a time</h3>
+        <p>“Data layer” is too coarse to review. MySQL, Redis, Elasticsearch, and the image folder are four different components, and the application talks to each one differently. Every one is a point where the application can read the wrong thing, write the wrong thing, or lose its connection. I list them even where I found no direct vulnerability, because they are still contact points and still places to make mistakes.</p>
+        <div class="table-scroll" role="region" aria-labelledby="data-layer-heading" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Component</th><th scope="col">How the application touches it</th><th scope="col">If it is wrong or compromised</th><th scope="col">Already in place</th><th scope="col">Open gap</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">MySQL</th><td>JPA with JPQL queries and named parameters; row locks for login and account deletion; the schema is updated by Hibernate at startup.</td><td>Every account, chat, rating, and pending login code is exposed or changed.</td><td>No native SQL anywhere in <code>src/main</code>; every <code>@Query</code> binds its parameters. READ COMMITTED with row locks for login (Issue #76). Credentials come from environment variables.</td><td>Development defaults connect as <code>root</code> with an empty password, <code>ddl-auto=update</code>, and <code>show-sql=true</code>. Pending login codes are stored unhashed for ten minutes.</td></tr>
+              <tr><th scope="row">Redis</th><td>Sa-Token keeps each login token and the user it belongs to. Authenticated API requests use it to resolve session state.</td><td>Whoever can write to Redis can create a session for any user, including an admin. If Redis is down, logins are refused with HTTP 503, so the failure is closed rather than open.</td><td>64-character random tokens, <code>HttpOnly</code> and <code>SameSite=Lax</code> cookie, 30-day lifetime, deleted-account guard on every request, loopback binding in the start script.</td><td>No password by default. Flushing Redis signs everyone out. Traffic is not encrypted, which is acceptable only while it stays on one host.</td></tr>
+              <tr><th scope="row">Elasticsearch</th><td>A scheduled job copies visible post snapshots into the index on a default 30-second fixed delay. Search sends the student’s text as a <code>multi_match</code> query and gets back post ids.</td><td>Wrong ranking, stale results, or a second copy of post text leaking. It holds no authority: ids are re-read from MySQL and hidden or deleted posts are filtered out there.</td><td>Text is sent as data, never as query syntax. Query length 200, at most 30 tags, at most 50 results. The database re-check filters stale hits that are no longer visible.</td><td>The development container runs with security off, so it has no login. The full re-index grows with the number of posts (T-12).</td></tr>
+              <tr><th scope="row">Image files</th><td>Uploads are checked, re-encoded as JPEG, and written to a local folder under a random 32-character id. Downloads read the file back.</td><td>A path-traversal bug could read or overwrite other files; a hostile image could exhaust memory; a private photo could be shown to the wrong person.</td><td>Id pattern check plus a normalized-path check that the file stays in the folder. File type is judged by its first bytes, only that format’s decoder runs, and the pixel count is checked before decoding. Metadata is dropped by re-encoding. Size caps, 50 uploads a day, and <code>nosniff</code> plus a sandboxed CSP on downloads.</td><td>Any logged-in user holding an id can fetch a post photo, and links never expire (T-15). Deletion removes the file before the row (T-17). Large decodes in parallel (T-11).</td></tr>
+              <tr><th scope="row">Email queue and Resend</th><td>Login codes wait in an in-memory queue of at most 100, are sent at most 8 a second, and are retried on failure.</td><td>Students cannot sign in, the sending domain loses its reputation, or a mailbox is flooded.</td><td>Per-address cooldown that grows to 15 minutes, bounded queue, retry with backoff, undelivered codes are discarded.</td><td>No per-source or service-wide limit (T-04). The queue is lost when the app restarts.</td></tr>
+              <tr><th scope="row">Teams webhook</th><td>Outbound only: reports and feedback are posted as cards.</td><td>Anyone who learns the webhook address can post into the team channel. Report text is untrusted input shown in a chat tool.</td><td>The address comes from an environment variable and is not user-controlled, so a student cannot redirect it. Cards leave out who sent the report.</td><td>The address is a secret that nothing rotates.</td></tr>
+              <tr><th scope="row">Logs and configuration</th><td>Application and build logs; <code>app.env</code> on the server.</td><td>Verification codes, SQL values, or credentials become readable to anyone with log access.</td><td>Console mail mode warns at startup. Admin actions are now written to an audit line.</td><td>Unsafe development defaults are still the defaults. The new startup check reports them but does not change them.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="writeup-block">
+        <h3>The API surface in numbers</h3>
+        <div class="summary-grid">
+          <div><strong>49 routes in 16 controllers</strong><p>21 reads (<code>GET</code>) and 28 that change data: 21 <code>POST</code>, 4 <code>PUT</code>, and 3 <code>DELETE</code>.</p></div>
+          <div><strong>4 are open to anonymous visitors</strong><p>Requesting a code, verifying a code, logging out, and reading the community agreement. Every other route requires a session.</p></div>
+          <div><strong>The login check is per route</strong><p>It is written inside each controller method, not enforced once for the whole API. A route added later without it would be open by default. The Worst-Case Review tab covers the test that guards this.</p></div>
+        </div>
+      </section>
     </div>
   </template>
 
   <template id="advanced-security-triage">
     <div class="writeup">
-      <p>I used STRIDE to check the kinds of threats covered and ranked these five risks by likelihood and impact. The table keeps the original severity of the fixed issue and shows separately how each risk was handled in the reviewed environment.</p>
+      <p>I used STRIDE to check which types of threats I had considered, then ranked five risks by likelihood and impact. The table retains the original severity for the fixed issue and prioritizes open items using the documented public entry point. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html">OWASP Threat Modeling Cheat Sheet</a></p>
 
       <section class="writeup-block">
         <h3 id="threat-register-heading">Five risks ranked by priority</h3>
@@ -1644,14 +2176,55 @@ curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8083/</code></pre>
           <table>
             <thead><tr><th scope="col">Priority and risk</th><th scope="col">What could happen</th><th scope="col">Asset · likelihood / impact</th><th scope="col">Treatment</th></tr></thead>
             <tbody>
-              <tr><th scope="row">1 · Email delivery abuse</th><td>Excessive verification emails could exhaust delivery capacity, preventing students from signing in.</td><td>Email delivery and sign-in availability · High / High</td><td><strong>Top remaining priority.</strong> Add service-wide rate limits and monitor mail volume.</td></tr>
+              <tr><th scope="row">1 · Email delivery abuse</th><td>Excessive verification emails could exhaust delivery capacity, preventing students from signing in.</td><td>Email delivery and sign-in availability · High / High</td><td><strong>Top remaining priority.</strong> Measure normal sign-in traffic and tune layered request limits alongside mail-volume monitoring.</td></tr>
               <tr><th scope="row">2 · Cross-site request forgery</th><td>A signed-in student could have exchange data changed without intending to make that change.</td><td>Exchange state, profiles, and media · Medium / High</td><td><strong>Addressed in this review.</strong> Added an application-side origin check for requests that change data.</td></tr>
               <tr><th scope="row">3 · Verification codes in logs</th><td>Development mail logs could expose verification codes to people who can access the logs.</td><td>Account control · Medium / High</td><td><strong>Operations follow-up.</strong> Explicitly select the production email provider and limit which logs are retained and shared.</td></tr>
               <tr><th scope="row">4 · Email addresses in listings</th><td>Listing responses could expose student email addresses to people browsing posts.</td><td>Student privacy · High / Medium</td><td><strong>Privacy follow-up.</strong> Review which identifiers are needed and remove unnecessary personal data from listings.</td></tr>
-              <tr><th scope="row">5 · Default administrator access</th><td>A configuration error could give an account moderation privileges it should not have.</td><td>Admin privileges · Low / High</td><td><strong>Configuration follow-up.</strong> Require an explicit administrator allowlist and record privileged actions in an audit log.</td></tr>
+              <tr><th scope="row">5 · Default administrator access</th><td>A configuration error could give an account moderation privileges it should not have.</td><td>Admin privileges · Low / High</td><td><strong>Partly addressed.</strong> Admin actions now write an audit line (who, what, which post). Still to do: require an explicit administrator allowlist instead of the defaults in <code>application.properties</code>. I held that back because changing the default would remove admin access on a server that has not set the environment variable.</td></tr>
             </tbody>
           </table>
         </div>
+      </section>
+    </div>
+  </template>
+
+  <template id="advanced-security-worst-case">
+    <div class="writeup">
+      <p>The threat list only holds threats I could think of. To catch some I could not, I used the architecture as a map and asked the reverse question for each component: <strong>if this one goes wrong, what is the most damaging outcome?</strong> I ranked components by how much they would take down with them, then read the code behind the top rows first. This does not prove anything is safe. It points review time at the places where a mistake costs the most.</p>
+
+      <section class="writeup-block">
+        <h3 id="worst-case-heading">Worst case per component, largest blast radius first</h3>
+        <div class="table-scroll" role="region" aria-labelledby="worst-case-heading" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Component</th><th scope="col">Worst case</th><th scope="col">What I checked in the code</th><th scope="col">Finding</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Redis session store</th><td>An attacker who can write to it creates a session for any user, including an admin, with no password or code.</td><td>Token style and length, cookie flags, where Redis listens, what happens when it is unreachable, and what the deleted-account guard does.</td><td>Tokens are random and the failure mode is closed (503). The weak point is a missing default password. The startup check now warns if Redis is not local and has no password.</td></tr>
+              <tr><th scope="row">Login code path</th><td>Learning or guessing a code means taking over any student’s account.</td><td><code>AuthService</code>: code generation, lifetime, attempt counting, locking, comparison, and cooldown.</td><td>Online guessing is bounded: <code>SecureRandom</code>, ten-minute lifetime, five attempts, row lock, constant-time compare, cooldown doubling to 15 minutes. A code can still be learned without guessing, from the log (T-10) or from the database, where it is stored unhashed (new, T-24, low).</td></tr>
+              <tr><th scope="row">Admin whitelist</th><td>An admin session can hide or delete any post, and there was no record of who did it.</td><td><code>AdminAccess</code>, <code>AdminService</code>, and where the whitelist default lives.</td><td>An admin is an email address, so admin takeover equals mailbox takeover, or log access combined with console mail mode. I added an audit line for each admin action and a startup warning when the default list is in use.</td></tr>
+              <tr><th scope="row">Per-route login check</th><td>One new endpoint that forgets the check is readable or writable by anyone on the internet.</td><td>Searched every controller for the check, then listed all routes Spring registers.</td><td>In the reviewed snapshot, 45 of 49 registered routes required a session. I added a test that discovers the routes and requires HTTP 401 for anonymous requests to protected routes. The four public exceptions are explicit.</td></tr>
+              <tr><th scope="row">Image pipeline</th><td>A crafted upload reads or overwrites a file outside the folder, or exhausts memory.</td><td><code>LocalDiskImageStorage</code>, <code>ImageService</code>, <code>ImageProcessor</code>, and the download headers.</td><td>Strong: id pattern, normalized-path check, format by content, pixel cap before decoding, re-encoding. The remaining weakness is memory under many parallel large decodes (T-11).</td></tr>
+              <tr><th scope="row">MySQL</th><td>Full read or write access to everything the system stores.</td><td>Every <code>@Query</code>, native query use, connection defaults, and how the start script publishes the port.</td><td>No SQL injection path found: queries are JPQL with bound parameters. The development script published MySQL and Elasticsearch on all network interfaces; it now binds them to <code>127.0.0.1</code>. Connecting as <code>root</code> with an empty password is the default and is reported at startup.</td></tr>
+              <tr><th scope="row">Elasticsearch</th><td>An attacker rewrites the index so hidden or deleted posts reappear, or reads a copy of post text.</td><td><code>PostSearchService</code>, <code>MatchService</code>, <code>MatchIndexSyncService</code>, and what the search controller does with the returned ids.</td><td>The index cannot grant visibility: ids come back to MySQL and disabled or deleted posts are dropped there. A user’s text is sent as a match query, not query syntax. The remaining exposure is the text copy and the missing login on the development container.</td></tr>
+              <tr><th scope="row">Reverse proxy and <code>SameOriginGuard</code></th><td>A proxy that drops the original Host makes every write fail; a browser that sends neither header skips the check.</td><td>The guard’s rules, the deployment guide, and which browsers send <code>Origin</code> or <code>Sec-Fetch-Site</code>.</td><td>The first case fails closed (403), which hurts availability, not safety, and is recorded in the threat model. The second is why the guard is one layer next to <code>SameSite=Lax</code>, not the only one.</td></tr>
+              <tr><th scope="row">CI runner and VM</th><td>Anyone who can change a workflow runs commands on the server that holds <code>app.env</code>.</td><td>Not in application code.</td><td>Out of scope for this review; recorded on the Residual Risk tab (T-09).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="writeup-block">
+        <h3>Chains matter more than single flaws</h3>
+        <p>Combining several findings raised the severity of the logging risk. Verification codes in development logs (T-10) could put privileged accounts at risk if that mail mode were enabled in deployment. The startup warning helps flag risky settings, and audit events make moderation actions traceable. The remaining work is to verify the deployed mail mode and restrict administrative access and log readership (T-21).</p>
+      </section>
+
+      <section class="writeup-block">
+        <h3>What I cannot rule out</h3>
+        <ol class="questions">
+          <li><strong>Dependencies.</strong> I did not scan Sa-Token, Spring, the Elasticsearch client, or the JDK image decoders for known vulnerabilities.</li>
+          <li><strong>The proxy.</strong> The nginx configuration is not in the repository, so I could not review its headers, limits, or Host handling.</li>
+          <li><strong>Live behavior.</strong> I did not attack a running instance or fuzz the HTTP routes. The evidence is code reading and automated tests.</li>
+          <li><strong>The front end.</strong> I checked for direct HTML injection through <code>dangerouslySetInnerHTML</code> (T-23). The review did not include npm dependencies or browser-level verification.</li>
+        </ol>
       </section>
     </div>
   </template>
@@ -1664,8 +2237,21 @@ curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8083/</code></pre>
         <div><strong>Fix · <code>SameOriginGuard</code></strong><p>I added a Spring MVC interceptor for state-changing API requests. It checks browser origin information and refuses requests identified as cross-origin with HTTP 403. The session-cookie protections and normal route authorization remain in place.</p></div>
         <div><strong>Verification · Seven regression tests</strong><p><code>SameOriginGuardTests</code> checks legitimate writes, rejected origin mismatches, browser request metadata, and compatibility for read-only requests and non-browser clients.</p></div>
       </div>
-      <p>The verification report records that the full Maven suite completed with zero failures or errors. The local integration environment used H2 and in-process Redis. Additional evidence would come from an end-to-end browser test against the deployed proxy and a run against MySQL.</p>
+      <p>The security completion report records 781 passing Maven tests after the hardening changes below. The test environment used H2 and in-process Redis. The reported results support the application changes. Browser behavior through the deployed proxy and behavior against MySQL remain separate verification tasks.</p>
       <p>Deployment depends on forwarding the original request host through the reverse proxy so legitimate browser requests continue to pass the check.</p>
+
+      <section class="writeup-block">
+        <h3>Further hardening after the worst-case review</h3>
+        <p>The worst-case review turned up smaller gaps. I fixed the ones that were cheap, safe to ship, and did not change behavior for students. Each has a test.</p>
+        <div class="summary-grid">
+          <div><strong>Per-route login test</strong><p><code>EndpointAuthInventoryTests</code> calls every registered <code>/api</code> route with no login and requires 401, except the four login and agreement routes. A new open endpoint fails the build.</p></div>
+          <div><strong>Browser response headers</strong><p><code>SecurityHeadersFilter</code> adds <code>nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy</code>, and <code>Cache-Control: no-store</code> to API responses. Image routes keep their own headers. Four tests.</p></div>
+          <div><strong>Startup security check</strong><p><code>StartupSecurityAudit</code> logs one warning for each unsafe default it finds (root database user, empty password, <code>show-sql</code>, remote Redis or Elasticsearch, default admin list, insecure cookie). It reports and never changes behavior, and no secret value appears in a message. Six tests.</p></div>
+          <div><strong>Admin audit line</strong><p>Disabling or deleting a post as an admin writes who did it and which post, ids only. A refused attempt writes nothing. One test.</p></div>
+          <div><strong>Loopback ports in the dev script</strong><p><code>start-dependencies-docker.sh</code> published MySQL and Elasticsearch on every interface. Docker bypasses the host firewall for published ports, so they now bind to <code>127.0.0.1</code>.</p></div>
+        </div>
+        <p>I did not change the default admin list, the 30-day session lifetime, or the console mail default. Each of those would change behavior on the running server, so each needs a coordinated change to the server’s environment first.</p>
+      </section>
 
       <section class="writeup-block">
         <h3>How I checked the review findings</h3>
@@ -1674,19 +2260,76 @@ curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8083/</code></pre>
           <li><strong>Trace suggestions to evidence.</strong> AI helped reorganize the earlier audit. I checked its suggestions against authentication and interception code, dependencies, session settings, and deployment configuration. The current session lifetime corrected an outdated audit statement, and configuration review surfaced the administrator and database defaults.</li>
           <li><strong>Record what was verified.</strong> The regression tests support the origin-checking fix for Risk 2. The other four entries record follow-up work.</li>
         </ol>
-        <p class="context">Evidence reviewed · Earlier security audit, Issue #76, the November 30 threat model, <code>SameOriginGuard.java</code>, and <code>SameOriginGuardTests.java</code>.</p>
+        <p class="context">Evidence · <a href="threat-model.md">Threat register</a> · <a href="../../src/main/java/com/grinnskill/grinnskills/auth/SameOriginGuard.java">Origin guard</a> · <a href="../../src/test/java/com/grinnskill/grinnskills/auth/SameOriginGuardTests.java">Origin regression tests</a> · <a href="../../src/test/java/com/grinnskill/grinnskills/auth/EndpointAuthInventoryTests.java">Route inventory test</a>.</p>
+      </section>
+    </div>
+  </template>
+
+  <template id="advanced-security-residual">
+    <div class="writeup">
+      <p>I separated the fixes supported by regression tests from the risks that need a deployment check, a product decision, or additional evidence.</p>
+
+      <section class="writeup-block">
+        <h3>Overall position</h3>
+        <p>The reviewed code provides verification-code cooldowns and attempt limits, an origin check for writes, session checks on 45 of 49 registered API routes, and image re-encoding. The public deployment path increases the importance of protecting sign-in and verifying operational settings. I prioritized mail availability first because an interruption there can prevent students from signing in across the whole service. Privacy and administrator configuration follow because their effects can last beyond a single outage.</p>
+      </section>
+
+      <section class="writeup-block">
+        <h3 id="residual-heading">Disposition of the 24 threat entries</h3>
+        <div class="table-scroll" role="region" aria-labelledby="residual-heading" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Status</th><th scope="col">Entries</th><th scope="col">Why this decision</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Fixed and tested</th><td>T-01 concurrent code guessing; T-06 and T-07 cross-site writes</td><td>High impact, direct fix, no change for legitimate use. Backed by <code>AuthConcurrencyTests</code> and <code>SameOriginGuardTests</code>.</td></tr>
+              <tr><th scope="row">Reduced, not closed</th><td>T-02 resend-based guessing; T-19 caching; T-20 headers; T-21 admin; T-16 and T-22 configuration</td><td>The cheap layer is in (cooldown, <code>no-store</code>, response headers, audit line, loopback binding, startup warning). The full fix needs a deployment change or a product decision.</td></tr>
+              <tr><th scope="row">Open · Public deployment follow-up</th><td>T-04 email availability, T-03 sign-in lockout, T-14 addresses in listings, T-20 deployed cookie and proxy behavior, T-10 console mail mode</td><td>The public login endpoints change the exposure assumed in the original lab review. Start with mail admission and availability, then verify the deployed cookie and mail settings and reduce unnecessary personal data in listings.</td></tr>
+              <tr><th scope="row">Accepted</th><td>T-05 shared mailboxes; T-08 30-day sessions; T-15 permanent photo links; T-18 mutual ratings</td><td>The cost of fixing exceeds the impact, or the behavior is a product choice. T-08 is what “stay signed in” means. T-15 is stated to users.</td></tr>
+              <tr><th scope="row">Open, low priority</th><td>T-11 large parallel decodes; T-12 unbounded posting and full re-index; T-13 long search text; T-17 deletion order; T-24 login codes stored unhashed</td><td>Low likelihood or low impact. T-11, T-12, and T-17 are inferred from reading the code and I have not measured them. T-24 is a small change, but codes already issued must keep working, so it waits for a planned release.</td></tr>
+              <tr><th scope="row">Reviewed in source</th><td>T-23 rendering of untrusted text</td><td>The review found no direct HTML insertion in the React code it examined. Browser-level verification and dependency scanning were outside that check.</td></tr>
+              <tr><th scope="row">Out of scope</th><td>T-09 CI runner permissions; VM patching and SSH key handling; nginx and TLS configuration; Resend, Teams, and Elasticsearch as services</td><td>They are organizational or infrastructure decisions, not code in this repository, so I cannot verify them from here. They are recorded so nobody assumes they were reviewed.</td></tr>
+              <tr><th scope="row">Not examined</th><td>Dependency vulnerabilities; npm supply chain; live attack or fuzzing; physical access; a student’s own mailbox being taken over</td><td>No tooling or time for them in this review. Dependency scanning and authorized staging verification would extend the evidence.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="writeup-block">
+        <h3>How I chose what to fix</h3>
+        <ol class="questions">
+          <li><strong>Public exposure.</strong> I treated the documented public HTTPS edge as the relevant entry point. The SSH tunnel carries traffic between deployment components.</li>
+          <li><strong>Impact and coordination.</strong> The origin check and route regression test fit the application review. Rate limits, session policy, and deployment flags require operational measurements or coordination.</li>
+          <li><strong>Reversibility and coordination.</strong> I avoided changes that would break the running server if its environment was not updated first, such as emptying the admin list or shortening sessions.</li>
+          <li><strong>Proof over claims.</strong> Where I changed code, a test fails if the protection is removed. Where I did not, the entry says so.</li>
+        </ol>
+      </section>
+
+      <section class="writeup-block">
+        <h3>First priority · Keep public sign-in available</h3>
+        <p>The reviewed implementation has a per-address cooldown, a bounded queue, and a worker send rate. The first protects a single address, while the other two govern delivery after a request reaches the application. The public risk is whether requests can consume the capacity needed by everyone signing in (T-04) or cause repeated lockouts for an individual student (T-03).</p>
+        <p>I would combine per-account protections with source-based and service-wide request budgets. A shared service limit on its own can reject legitimate students when capacity is exhausted. A strict source limit can also affect students sharing a campus network. I would establish a baseline for normal traffic, then tune the limits in an authorized staging environment with test accounts and a test mail provider. The measurements I would use are accepted and limited requests, delivery latency, queue depth, provider rejections, and how often legitimate test sign-ins are blocked. No numerical thresholds have been validated for this deployment. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html#login-throttling">OWASP Login Throttling</a> · <a href="https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/">OWASP API4 · Unrestricted Resource Consumption</a></p>
+      </section>
+
+      <section class="writeup-block">
+        <h3>Deployment and privacy follow-up</h3>
+        <ol class="questions">
+          <li><strong>Mail and privileged access (T-10, T-21).</strong> Confirm the deployment uses the intended email provider, keep verification codes out of operational logs, and review the explicit administrator allowlist and access to audit logs.</li>
+          <li><strong>Public request path (T-20).</strong> Confirm HTTPS, the <code>Secure</code> session-cookie flag, and forwarding of the original host. Use an authorized browser smoke test to check that legitimate state changes still work through the proxy.</li>
+          <li><strong>Student privacy (T-14).</strong> Review who needs an email address in listing responses and remove it from responses that only need a display name.</li>
+          <li><strong>Verification scope.</strong> Dependency scanning, live proxy and host configuration, CI runner permissions, and capacity measurements remain outside the evidence for this review.</li>
+        </ol>
       </section>
     </div>
   </template>
 
   <template id="advanced-accessible-design-overview">
     <div class="writeup">
-      <p>I improved the frontend shell that students use to <strong>sign in, browse posts, and reach the offer flow</strong>. I focused on the shared layout, navigation, sign-in feedback, and form styling. The course consultation emphasized semantic HTML, navigation structure, and practical barriers for students with visual or motor disabilities.</p>
+      <p>I improved the frontend shell that students use to <strong>sign in, browse posts, and reach the offer flow</strong>. I reviewed specific WCAG criteria against tasks students perform, then used AI to help read and update the frontend code. I chose changes based on where keyboard, screen-reader, and low-vision users could get stuck. I ran WAVE myself afterward to see what that first review had missed.</p>
       <div class="summary-grid">
         <div><strong>Reach the task</strong><p>A skip link and a named navigation landmark help keyboard and screen-reader users get to the main content quickly.</p></div>
         <div><strong>Know what changed</strong><p>After a route change, the page announces its title and moves focus to the main landmark. Sign-in errors use text and link directly to the affected field.</p></div>
         <div><strong>Read and operate controls</strong><p>Higher-contrast field styles, visible focus and selection cues, and an Escape shortcut help make browsing and forms easier to use.</p></div>
       </div>
+      <p>I added the skip link and route announcer and updated the shared navigation, sign-in feedback, and color styles. My WAVE pass led to a further correction to the avatar palette and surfaced a heading issue on the home page. <a href="#advanced/accessible-design/wave">Manual WAVE findings</a></p>
     </div>
   </template>
 
@@ -1704,11 +2347,19 @@ curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8083/</code></pre>
             <tr><th scope="row">Input outlines were hard to distinguish</th><td>Used <code>#7a867d</code> for text fields, selects, and text areas. The outline rises from <strong>1.43:1 to 3.79:1</strong> on white.</td><td>1.4.11 · Non-text Contrast</td></tr>
             <tr><th scope="row">Red carried the meaning of errors</th><td>Added the written prefix <strong>Error:</strong> to the shared status component so the feedback remains clear when color is difficult to distinguish.</td><td>1.4.1 · Use of Color</td></tr>
             <tr><th scope="row">Sign-in errors lacked a field association</th><td>Connected errors to inputs in both sign-in steps using <code>aria-invalid</code> and <code>aria-describedby</code>.</td><td>3.3.1 · Error Identification</td></tr>
-            <tr><th scope="row">Category popups were difficult to dismiss</th><td>Added an <kbd>Esc</kbd> shortcut that closes the open list without moving focus to another area.</td><td>1.4.13 · Content on Hover or Focus</td></tr>
+            <tr><th scope="row">Category popups were difficult to dismiss</th><td>Added an <kbd>Esc</kbd> handler that dismisses the list by blurring the focused element. Keyboard focus after dismissal remains a point to check in the manual walkthrough.</td><td>1.4.13 · Content on Hover or Focus</td></tr>
             <tr><th scope="row">Selected states could disappear in forced colors</th><td>Added borders for pressed controls, underlines for the current page, and a focus outline using the system <code>Highlight</code> color.</td><td>1.4.11 · Non-text Contrast<br>2.4.7 · Focus Visible</td></tr>
           </tbody>
         </table>
       </div>
+      <section class="writeup-block">
+        <h3>Why I chose these changes</h3>
+        <div class="summary-grid">
+          <div><strong>Reduce repeated navigation</strong><p>The skip link cuts out repeated Tab stops for keyboard users while keeping the full category navigation available. For screen-reader users, a named navigation landmark also provides a direct route to that part of the page.</p></div>
+          <div><strong>Move focus when the destination changes</strong><p>The route announcer gives screen-reader users a clear starting point after navigation. I preserved ordinary browser focus on initial load and kept focus in the search field as the query changes, so typing does not interrupt the task.</p></div>
+          <div><strong>Keep visual cues readable</strong><p>The darker green-gray placeholder keeps its secondary role and clears the text contrast threshold. I strengthened borders that identify controls and kept the lighter decorative borders on cards and dividers. Written error text and field associations help users interpret feedback without relying on color.</p></div>
+        </div>
+      </section>
       <section class="writeup-block">
         <h3>Existing controls I built on</h3>
         <p>The app already used native dialogs, live counters, tab semantics, labels for icon buttons, reduced-motion preferences, required-field semantics, and visible focus styling.</p>
@@ -1716,21 +2367,63 @@ curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8083/</code></pre>
     </div>
   </template>
 
-  <template id="advanced-accessible-design-validation">
+  <template id="advanced-accessible-design-wave">
     <div class="writeup">
-      <h3>Automated checks</h3>
-      <div class="summary-grid">
-        <div><strong>Interaction tests</strong><p><code>a11y.test.jsx</code> checks that the skip link is the first Tab stop, that route changes announce the title and move focus, and that errors have a readable prefix and an ID that fields can reference.</p></div>
-        <div><strong>Contrast checks</strong><p>The completion notes record 13 text color pairs checked against 4.5:1 and three control boundary pairs against 3:1. The two changed colors also meet those thresholds on white.</p></div>
-        <div><strong>Build and suite</strong><p>The recorded branch run passed 510 tests across 57 frontend test files. The production frontend build and Oxlint also passed.</p></div>
-      </div>
+      <p>I ran the WebAIM WAVE Chrome extension (v3.3.4.0) by hand on the locally running app, using a test account for signed-in views. I opened the extension on each view, recorded the summary, and inspected the highlighted elements in context. I repeated the community agreement scan after changing the avatar palette. <a href="https://wave.webaim.org/">WebAIM WAVE</a></p>
       <section class="writeup-block">
-        <h3>Remaining manual validation</h3>
-        <p>The validation record covers DOM behavior, keyboard simulation, and contrast. VoiceOver or NVDA, Windows forced-colors behavior, and a full axe or Lighthouse audit remain outside that evidence. A manual walkthrough would cover signing in, browsing, and sending an offer with the keyboard and a screen reader.</p>
+        <h3 id="wave-results-heading">Five scans across four views</h3>
+        <div class="table-scroll" role="region" aria-labelledby="wave-results-heading" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">View</th><th scope="col">Errors</th><th scope="col">Contrast errors</th><th scope="col">Alerts</th><th scope="col">Features</th><th scope="col">Structure</th><th scope="col">ARIA</th><th scope="col">AIM score</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Sign-in · Username</th><td>0</td><td>0</td><td>0</td><td>6</td><td>4</td><td>4</td><td>10/10</td></tr>
+              <tr><th scope="row">Sign-in · Verification code</th><td>0</td><td>0</td><td>0</td><td>6</td><td>4</td><td>5</td><td>10/10</td></tr>
+              <tr><th scope="row">Community agreement · Before fix</th><td>0</td><td><strong>1</strong></td><td>0</td><td>9</td><td>20</td><td>35</td><td>10/10</td></tr>
+              <tr><th scope="row">Community agreement · Retest</th><td>0</td><td>0</td><td>0</td><td>9</td><td>20</td><td>35</td><td>10/10</td></tr>
+              <tr><th scope="row">Signed-in home</th><td>0</td><td>0</td><td><strong>13</strong></td><td>13</td><td>60</td><td>199</td><td>9.7/10</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
       <section class="writeup-block">
-        <h3>My contribution</h3>
-        <p>I added <code>SkipLink</code> and <code>RouteAnnouncer</code>, updated <code>PageShell</code>, <code>NavBar</code>, <code>LoginPage</code>, and <code>StatusMessage</code>, and changed the shared color tokens and keyboard-focus styling.</p>
+        <h3>How I interpreted the findings</h3>
+        <div class="summary-grid">
+          <div><strong>New finding · Avatar contrast fixed</strong><p>White initials on the purple avatar measured 3.68:1. My earlier contrast checks missed avatar colors. All six original combinations measured 2.05:1–3.91:1. I darkened the six backgrounds, bringing white initials to about 4.70:1–4.80:1, added regression checks, and saw the WAVE contrast count drop from one to zero on the same view.</p></div>
+          <div><strong>New finding · Home heading hierarchy still open</strong><p>WAVE flagged one missing first-level heading and 12 skipped levels. The home page has no <code>h1</code>, and the shared cards start at <code>h3</code>. Screen-reader users navigating by heading lack a page-level starting point. I would add a page heading and check the resulting hierarchy wherever the cards appear, including home, profiles, and search.</p></div>
+          <div><strong>Informational flags · No change needed</strong><p>Decorative icons inside already named buttons have intentionally empty alt text. WAVE also highlighted existing ARIA attributes as features. Its scan identified the skip link and its target on the home page, confirming that the intended shortcut was present there.</p></div>
+        </div>
+        <p>The documented scans surfaced no previously known unresolved issues. The two findings that called for changes were both new to this review.</p>
+      </section>
+      <section class="writeup-block">
+        <h3>What remains to check by hand</h3>
+        <p>Search results, post creation and details, the offer dialog, exchanges, chat, profiles, settings, tutorials, and the 404 page still need WAVE scans. I also have yet to walk through sign-in, browsing, and sending an offer with VoiceOver or NVDA, or check the forced-colors styling on Windows.</p>
+      </section>
+    </div>
+  </template>
+
+  <template id="advanced-accessible-design-validation">
+    <div class="writeup">
+      <h3>Automated regression checks</h3>
+      <div class="summary-grid">
+        <div><strong>Interaction tests</strong><p>The tests check the first Tab stop, route announcements, focus after navigation, and the error text and IDs that connect feedback to form fields. <a href="../../../frontend/src/a11y/a11y.test.jsx">Interaction tests</a></p></div>
+        <div><strong>Five rendered views in axe-core</strong><p>Both sign-in steps, navigation, the 404 page, and tutorials had zero violations under the enabled rules. I checked that axe could detect missing labels, button names, and image alternatives using a temporary test with those defects. The jsdom suite excludes contrast and full-page landmark checks. <a href="../../../frontend/src/a11y/axe.test.jsx">axe-core tests</a></p></div>
+        <div><strong>22 palette assertions</strong><p>Twenty text combinations must meet 4.5:1, including white initials on all six avatar backgrounds. Two input boundary combinations must meet 3:1. Reverting one avatar color made the test fail in the recorded check. Restoring it brought all 22 assertions back to passing. <a href="../../../frontend/src/a11y/contrast.test.js">Contrast tests</a></p></div>
+      </div>
+      <p>The follow-up report records <strong>547 passing tests across 59 frontend test files</strong> and a passing lint run. These checks cover their tested DOM structures, interactions, and palette pairs. Rendered page states and the experience in assistive technology require separate manual checks.</p>
+      <section class="writeup-block">
+        <h3 id="a11y-lint-heading">Judgment calls from the static audit</h3>
+        <p>I used <code>npm run lint:a11y</code> as a separate audit. I checked what each flagged pattern does for users before deciding whether to change it.</p>
+        <div class="table-scroll" role="region" aria-labelledby="a11y-lint-heading" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Flag</th><th scope="col">Count</th><th scope="col">Decision</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Prefer a native tag over an ARIA role</th><td>23</td><td>Keep the existing <code>role="status"</code> pattern. The audit raised a preference for native elements and did not identify a specific announcement failure.</td></tr>
+              <tr><th scope="row">Event handlers on non-interactive elements</th><td>6</td><td>The tag input has a focusable input and keyboard controls. The photo viewer has an Escape shortcut and a close button. The navigation wrapper handles Escape for its category list.</td></tr>
+              <tr><th scope="row">Redundant image alternative text</th><td>1</td><td>Keep the numbered photo labels for now because the number identifies each image in a set.</td></tr>
+              <tr><th scope="row">Error state on an option button</th><td>1</td><td>Follow up on how the group error is announced when focus lands on the first option. The group already references the error text. I would check the announcement with a screen reader before changing the form’s error focus behavior. <a href="../../../frontend/src/components/postForm/OptionButtons.jsx">OptionButtons</a></td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
     </div>
   </template>
@@ -1987,12 +2680,33 @@ curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8083/</code></pre>
       },
       'core/evaluation': {
         tabs: [
-          { id: 'overview', title: 'Overview' },
-          { id: 'study', title: 'Study Design' },
-          { id: 'results', title: 'Study Results' },
-          { id: 'follow-up', title: 'Follow-up & Contributions' },
+          { id: 'phase-1', title: 'Phase 1 · Usability Study' },
+          { id: 'phase-2', title: 'Phase 2 · Heuristic Evaluation' },
         ],
-        aliases: { requirements: 'overview', 'dry-run': 'results' },
+        aliases: {
+          requirements: 'phase-1',
+          overview: 'phase-1',
+          study: 'phase-1',
+          results: 'phase-1',
+          'follow-up': 'phase-1',
+          'dry-run': 'phase-1',
+        },
+      },
+      'core/testing-strategies': {
+        tabs: [
+          { id: 'overview', title: 'Overview' },
+          { id: 'coverage', title: 'Component Coverage' },
+          { id: 'test-types', title: 'Test Types' },
+        ],
+        aliases: { requirements: 'overview' },
+      },
+      'core/testing-infrastructure': {
+        tabs: [
+          { id: 'overview', title: 'Overview' },
+          { id: 'pr-case', title: 'PR Regression' },
+          { id: 'more-evidence', title: 'Additional Evidence' },
+        ],
+        aliases: { requirements: 'overview' },
       },
       'core/infrastructure': {
         tabs: [
@@ -2004,20 +2718,49 @@ curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8083/</code></pre>
         ],
         aliases: { requirements: 'overview' },
       },
+      'advanced/testing-technologies': {
+        tabs: [
+          { id: 'overview', title: 'Overview' },
+          { id: 'properties', title: 'Properties & Inputs' },
+          { id: 'evidence', title: 'Findings & Evidence' },
+          { id: 'running', title: 'Running & Replay' },
+        ],
+        aliases: { requirements: 'overview' },
+      },
       'advanced/security': {
         tabs: [
           { id: 'overview', title: 'Overview' },
           { id: 'surface', title: 'Attack Surface' },
           { id: 'triage', title: 'Threat Triage' },
+          { id: 'worst-case', title: 'Worst-Case Review' },
           { id: 'code-review', title: 'Code Review' },
+          { id: 'residual', title: 'Residual Risk' },
         ],
         aliases: { requirements: 'overview' },
+      },
+      'core/process': {
+        tabs: [
+          { id: 'overview', title: 'Practices' },
+          { id: 'follow-through', title: 'Follow-through' },
+          { id: 'obstacles', title: 'Obstacles' },
+        ],
+        aliases: { requirements: 'overview' },
+      },
+      'core/collaboration': {
+        tabs: [
+          { id: 'bug', title: 'Resolving a Bug' },
+          { id: 'pull-request', title: 'Pull Request' },
+          { id: 'review', title: 'Code Review' },
+          { id: 'ci-catch', title: 'CI Catch' },
+        ],
+        aliases: { requirements: 'bug' },
       },
       'advanced/accessible-design': {
         tabs: [
           { id: 'overview', title: 'Overview' },
           { id: 'changes', title: 'Design Changes' },
-          { id: 'validation', title: 'Validation' },
+          { id: 'wave', title: 'Manual WAVE Review' },
+          { id: 'validation', title: 'Automated Checks' },
         ],
         aliases: { requirements: 'overview' },
       },
@@ -2066,9 +2809,10 @@ curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8083/</code></pre>
     });
 
     panel.addEventListener('click', event => {
-      const expand = event.target.closest('#expand-architecture');
+      const expand = event.target.closest('[data-expand-diagram]');
       if (!expand) return;
       diagramHome = expand.closest('.architecture-figure');
+      architectureDialog.querySelector('h2').textContent = diagramHome.querySelector('.diagram-heading > :first-child').textContent.trim();
       architectureDialog.append(diagramHome.querySelector('.architecture-viewport'));
       architectureDialog.showModal();
     });
@@ -2118,7 +2862,7 @@ curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8083/</code></pre>
       grid.append(...groups.map(group => groupLinks(group, level, null, 'index-group')));
       levelIndex.replaceChildren(description);
       if (level === 'core') {
-        const featured = link('Read the Green Skill Needfinding write-up', '#core/needfinding/overview');
+        const featured = link('Read the Grinnskills Needfinding write-up', '#core/needfinding/overview');
         featured.className = 'featured-link';
         levelIndex.append(featured);
       }
